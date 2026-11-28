@@ -89,5 +89,5 @@ require (
 	webtyp.com/user v0.3.14 // indirect
 	webtyp.com/view v0.6.95 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
-	webtyp.com/widget v0.6.52 // indirect
+	webtyp.com/widget v0.6.53 // indirect
 )
