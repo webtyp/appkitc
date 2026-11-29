@@ -4,8 +4,8 @@ go 1.26.8
 
 require (
 	webtyp.com/access v0.0.77
-	webtyp.com/appkit v0.2.39
-	webtyp.com/auth v0.0.130
+	webtyp.com/appkit v0.2.51
+	webtyp.com/auth v0.0.131
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.2
 	webtyp.com/ddl v0.0.59
@@ -23,6 +23,7 @@ require (
 	webtyp.com/server v0.2.141
 	webtyp.com/sqlite v0.3.35
 	webtyp.com/unixid v0.3.1
+	webtyp.com/view v0.6.96
 )
 
 require (
@@ -55,7 +56,7 @@ require (
 	webtyp.com/color v0.1.6 // indirect
 	webtyp.com/components v0.8.80 // indirect
 	webtyp.com/context v0.0.23 // indirect
-	webtyp.com/crud v0.0.19 // indirect
+	webtyp.com/crud v0.0.20 // indirect
 	webtyp.com/crypto v0.0.30 // indirect
 	webtyp.com/css v0.4.31 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
@@ -77,18 +78,18 @@ require (
 	webtyp.com/keyring v0.2.9 // indirect
 	webtyp.com/lang v0.1.22 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/notify v0.2.18 // indirect
+	webtyp.com/notify v0.2.19 // indirect
 	webtyp.com/orm v0.12.42 // indirect
 	webtyp.com/palette v0.0.6 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
 	webtyp.com/rbac v0.0.52 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
 	webtyp.com/sqlt v0.0.21 // indirect
+	webtyp.com/sse v0.2.61 // indirect
 	webtyp.com/storage v0.2.8 // indirect
 	webtyp.com/svg v0.3.43 // indirect
 	webtyp.com/time v0.6.7 // indirect
 	webtyp.com/user v0.3.14 // indirect
-	webtyp.com/view v0.6.95 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
 	webtyp.com/widget v0.6.53 // indirect
 )
