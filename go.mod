@@ -15,7 +15,7 @@ require (
 	webtyp.com/externalcalls v0.2.0
 	webtyp.com/fmt v1.0.4
 	webtyp.com/layout v0.3.140
-	webtyp.com/mcp v0.3.36
+	webtyp.com/mcp v0.3.37
 	webtyp.com/migrate v0.1.9
 	webtyp.com/model v0.2.27
 	webtyp.com/router v0.5.13
