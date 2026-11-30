@@ -5,7 +5,7 @@ go 1.26.8
 require (
 	webtyp.com/access v0.0.78
 	webtyp.com/appkit v0.2.58
-	webtyp.com/auth v0.0.139
+	webtyp.com/auth v0.0.140
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.2
 	webtyp.com/ddl v0.0.59
