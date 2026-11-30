@@ -18,7 +18,7 @@ require (
 	webtyp.com/mcp v0.3.36
 	webtyp.com/migrate v0.1.9
 	webtyp.com/model v0.2.27
-	webtyp.com/router v0.5.10
+	webtyp.com/router v0.5.11
 	webtyp.com/rpc v0.2.30
 	webtyp.com/server v0.2.141
 	webtyp.com/sqlite v0.3.35
