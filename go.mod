@@ -3,9 +3,9 @@ module webtyp.com/appkitc
 go 1.26.8
 
 require (
-	webtyp.com/access v0.0.77
-	webtyp.com/appkit v0.2.51
-	webtyp.com/auth v0.0.131
+	webtyp.com/access v0.0.78
+	webtyp.com/appkit v0.2.54
+	webtyp.com/auth v0.0.137
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.2
 	webtyp.com/ddl v0.0.59
@@ -14,7 +14,7 @@ require (
 	webtyp.com/events v0.1.15
 	webtyp.com/externalcalls v0.2.0
 	webtyp.com/fmt v1.0.4
-	webtyp.com/layout v0.3.139
+	webtyp.com/layout v0.3.140
 	webtyp.com/mcp v0.3.36
 	webtyp.com/migrate v0.1.9
 	webtyp.com/model v0.2.27
@@ -23,7 +23,7 @@ require (
 	webtyp.com/server v0.2.141
 	webtyp.com/sqlite v0.3.35
 	webtyp.com/unixid v0.3.1
-	webtyp.com/view v0.6.96
+	webtyp.com/view v0.6.97
 )
 
 require (
@@ -54,7 +54,7 @@ require (
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/color v0.1.6 // indirect
-	webtyp.com/components v0.8.80 // indirect
+	webtyp.com/components v0.8.81 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/crud v0.0.20 // indirect
 	webtyp.com/crypto v0.0.33 // indirect
@@ -91,5 +91,5 @@ require (
 	webtyp.com/time v0.6.7 // indirect
 	webtyp.com/user v0.3.14 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
-	webtyp.com/widget v0.6.53 // indirect
+	webtyp.com/widget v0.6.54 // indirect
 )
