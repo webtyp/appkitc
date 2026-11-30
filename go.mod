@@ -56,7 +56,7 @@ require (
 	webtyp.com/color v0.1.6 // indirect
 	webtyp.com/components v0.8.81 // indirect
 	webtyp.com/context v0.0.23 // indirect
-	webtyp.com/crud v0.0.20 // indirect
+	webtyp.com/crud v0.0.21 // indirect
 	webtyp.com/crypto v0.0.33 // indirect
 	webtyp.com/css v0.4.31 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
