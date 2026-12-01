@@ -85,7 +85,7 @@ require (
 	webtyp.com/rbac v0.0.52 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
 	webtyp.com/sqlt v0.0.21 // indirect
-	webtyp.com/sse v0.2.61 // indirect
+	webtyp.com/sse v0.2.66 // indirect
 	webtyp.com/storage v0.2.8 // indirect
 	webtyp.com/svg v0.3.43 // indirect
 	webtyp.com/time v0.6.7 // indirect
