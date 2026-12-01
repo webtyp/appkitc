@@ -82,7 +82,7 @@ require (
 	webtyp.com/orm v0.12.45 // indirect
 	webtyp.com/palette v0.0.6 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
-	webtyp.com/rbac v0.0.52 // indirect
+	webtyp.com/rbac v0.0.58 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
 	webtyp.com/sqlt v0.0.21 // indirect
 	webtyp.com/sse v0.2.66 // indirect
