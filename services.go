@@ -18,7 +18,7 @@ const (
 )
 
 // ErrNoServicesPackage: an app declared as one appkit.App must split its config by side before its mains can be generated.
-var ErrNoServicesPackage = errors.New("server: config/services or config/screens is missing — move Backend, Server and MCPTools to config/services (package services) and Browser to config/screens (package screens): https://github.com/webtyp/appkit/blob/main/docs/ARCHITECTURE.md")
+var ErrNoServicesPackage = errors.New("server: config/services or config/screens is missing — move Backend and Server to config/services (package services) and Browser to config/screens (package screens): https://github.com/webtyp/appkit/blob/main/docs/ARCHITECTURE.md")
 
 // moveToServices refuses an app whose config is not split by side, and carries the two generated files of the old
 // layout to config/services: removed.go keeps the developer's answers, migrations.go is rewritten right after.

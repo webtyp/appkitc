@@ -4,7 +4,7 @@ go 1.26.8
 
 require (
 	webtyp.com/access v0.0.79
-	webtyp.com/appkit v0.2.58
+	webtyp.com/appkit v0.2.69
 	webtyp.com/auth v0.0.140
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.2
@@ -15,9 +15,9 @@ require (
 	webtyp.com/externalcalls v0.2.0
 	webtyp.com/fmt v1.0.5
 	webtyp.com/layout v0.3.147
-	webtyp.com/mcp v0.3.37
+	webtyp.com/mcp v0.3.40
 	webtyp.com/migrate v0.1.9
-	webtyp.com/model v0.2.27
+	webtyp.com/model v0.2.28
 	webtyp.com/router v0.5.13
 	webtyp.com/rpc v0.2.32
 	webtyp.com/server v0.2.148
@@ -49,6 +49,7 @@ require (
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.11.0 // indirect
 	modernc.org/sqlite v1.54.0 // indirect
+	webtyp.com/agenttools v0.0.2 // indirect
 	webtyp.com/await v0.1.2 // indirect
 	webtyp.com/backoff v0.2.0 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
@@ -60,7 +61,7 @@ require (
 	webtyp.com/crypto v0.0.33 // indirect
 	webtyp.com/css v0.4.36 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
-	webtyp.com/definitioncheck v0.0.3 // indirect
+	webtyp.com/definitioncheck v0.0.11 // indirect
 	webtyp.com/dom v0.13.34 // indirect
 	webtyp.com/erd v0.0.16 // indirect
 	webtyp.com/escape v0.1.0 // indirect
@@ -76,7 +77,7 @@ require (
 	webtyp.com/input v0.2.7 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.9 // indirect
-	webtyp.com/lang v0.1.22 // indirect
+	webtyp.com/lang v0.1.23 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/notify v0.2.19 // indirect
 	webtyp.com/orm v0.12.45 // indirect

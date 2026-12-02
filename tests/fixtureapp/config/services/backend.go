@@ -13,5 +13,5 @@ import (
 var Backend = backend.Backend{
 	Events: &inprocess.Broker{},
 	API:    rpc.JSON{},
-	Agents: mcp.Tools{Allowed: MCPTools()},
+	Agents: mcp.Tools{},
 }
