@@ -13,7 +13,7 @@ require (
 	webtyp.com/env v0.1.3
 	webtyp.com/events v0.1.15
 	webtyp.com/externalcalls v0.2.0
-	webtyp.com/fmt v1.0.4
+	webtyp.com/fmt v1.0.5
 	webtyp.com/layout v0.3.144
 	webtyp.com/mcp v0.3.37
 	webtyp.com/migrate v0.1.9
@@ -54,11 +54,11 @@ require (
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/color v0.1.6 // indirect
-	webtyp.com/components v0.8.81 // indirect
+	webtyp.com/components v0.8.83 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/crud v0.0.22 // indirect
 	webtyp.com/crypto v0.0.33 // indirect
-	webtyp.com/css v0.4.35 // indirect
+	webtyp.com/css v0.4.36 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/definitioncheck v0.0.3 // indirect
 	webtyp.com/dom v0.13.34 // indirect
