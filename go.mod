@@ -14,7 +14,7 @@ require (
 	webtyp.com/events v0.1.15
 	webtyp.com/externalcalls v0.2.0
 	webtyp.com/fmt v1.0.5
-	webtyp.com/layout v0.3.144
+	webtyp.com/layout v0.3.147
 	webtyp.com/mcp v0.3.37
 	webtyp.com/migrate v0.1.9
 	webtyp.com/model v0.2.27
