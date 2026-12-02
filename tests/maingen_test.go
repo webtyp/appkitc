@@ -301,6 +301,9 @@ var App = appkit.App{
 	if err != nil {
 		t.Fatalf("web/browser/main.go not generated: %v", err)
 	}
+	if strings.Contains(string(browserMain), "webmcp") {
+		t.Errorf("an app that opens nothing to agents must not ship webmcp:\n%s", browserMain)
+	}
 	if !strings.Contains(string(browserMain), "//go:build wasm") || !strings.Contains(string(browserMain), "browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu()))") {
 		t.Errorf("web/browser/main.go must contain //go:build wasm and browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu())):\n%s", browserMain)
 	}

@@ -47,6 +47,7 @@ func GenerateMain(rootDir, modulePath string, cfg server.MainConfig) (string, er
 		PublicDir:  cfg.PublicDir,
 		PlainHTTP:  cfg.PlainHTTP,
 	}
+	data.OpenToAgents = appOpensToAgents(rootDir)
 
 	tmplText := mainTemplateText
 	isApp := server.HasApp(rootDir)
@@ -125,6 +126,9 @@ func UpgradeGeneratedLibraries(rootDir string) error {
 	args := []string{goGet}
 	for _, lib := range generatedLibraries {
 		args = append(args, lib+versionLatest)
+	}
+	if appOpensToAgents(rootDir) {
+		args = append(args, libraryWebMCP+versionLatest)
 	}
 	if out, err := command.RunInDir(rootDir, goCommand, args...); err != nil {
 		return fmt.Errorf("the generated code needs newer libraries: %w: %s", err, out)

@@ -6,6 +6,7 @@ type mainTemplateData struct {
 	PublicDir    string
 	PlainHTTP    bool
 	RegisterArgs string
+	OpenToAgents bool // config/app.go declares App.OpenToAgents: the browser main registers their tools (webmcp)
 }
 
 const runServerTemplateText = `//go:build !wasm
@@ -186,13 +187,28 @@ import (
 	"webtyp.com/appkit/browser"
 	"webtyp.com/devtools"
 	layoutapp "webtyp.com/layout/app"
+{{- if .OpenToAgents }}
+	"webtyp.com/webmcp"
+{{- end }}
 
 	"{{.ModulePath}}/config"
 	"{{.ModulePath}}/config/screens"
 )
 
 func main() {
+{{- if .OpenToAgents }}
+	// App.OpenToAgents: each screen offers an AI agent the tools of the entities it shows (document.modelContext).
+	tools := devtools.Menu()
+	agentTools, err := webmcp.New(screens.Browser.Caller, config.App)
+	if err != nil {
+		config.App.Log("webmcp:", err) // the server refuses to start for the same reason (appkit.App.AgentOperations)
+	} else {
+		tools.ScreenWatchers = append(tools.ScreenWatchers, agentTools)
+	}
+	browser.Run(config.App, screens.Browser, layoutapp.New(tools))
+{{- else }}
 	browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu()))
+{{- end }}
 }
 `
 

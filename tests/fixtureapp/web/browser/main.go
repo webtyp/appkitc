@@ -11,11 +11,20 @@ import (
 	"webtyp.com/appkit/browser"
 	"webtyp.com/devtools"
 	layoutapp "webtyp.com/layout/app"
+	"webtyp.com/webmcp"
 
 	"webtyp.com/appkitc/tests/fixtureapp/config"
 	"webtyp.com/appkitc/tests/fixtureapp/config/screens"
 )
 
 func main() {
-	browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu()))
+	// App.OpenToAgents: each screen offers an AI agent the tools of the entities it shows (document.modelContext).
+	tools := devtools.Menu()
+	agentTools, err := webmcp.New(screens.Browser.Caller, config.App)
+	if err != nil {
+		config.App.Log("webmcp:", err) // the server refuses to start for the same reason (appkit.App.AgentOperations)
+	} else {
+		tools.ScreenWatchers = append(tools.ScreenWatchers, agentTools)
+	}
+	browser.Run(config.App, screens.Browser, layoutapp.New(tools))
 }
