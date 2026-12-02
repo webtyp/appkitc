@@ -18,6 +18,7 @@ require (
 	webtyp.com/mcp v0.3.40
 	webtyp.com/migrate v0.1.9
 	webtyp.com/model v0.2.29
+	webtyp.com/preferences v0.0.2
 	webtyp.com/router v0.5.14
 	webtyp.com/rpc v0.2.32
 	webtyp.com/server v0.2.148
@@ -83,7 +84,7 @@ require (
 	webtyp.com/llm v0.2.7 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/notify v0.2.19 // indirect
-	webtyp.com/orm v0.12.45 // indirect
+	webtyp.com/orm v0.12.46 // indirect
 	webtyp.com/palette v0.0.6 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
 	webtyp.com/rbac v0.0.58 // indirect

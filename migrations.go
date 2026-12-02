@@ -46,6 +46,14 @@ const (
 	signInModesRun           = "auth.MigrateModes(config.App.SignIn)"
 )
 
+// The app that declares App.SignIn also gets the table of each person's preferences: appkit builds webtyp/preferences
+// itself, so the app lists no module for it.
+const (
+	preferencesMigrationName  = "preferences"
+	preferencesMigrationAlias = "preferencesmigrate"
+	preferencesMigrationPath  = "webtyp.com/preferences/mine/migrate"
+)
+
 // Every app gets the queue of external calls: appkit always builds it, and starts its executor when a module declares calls, so the app
 // lists no module for it and cannot forget the table (without it the executor fails with: relation "queued_call" does not exist).
 const (
@@ -143,6 +151,8 @@ func generateMigrationsFile(rootDir string) error {
 	if hasSignIn {
 		steps = append(steps, migrationStepData{Name: signInMigrationName, Alias: "accessmigrate", ImportPath: signInMigrationPath})
 		usedAliases["accessmigrate"] = true
+		steps = append(steps, migrationStepData{Name: preferencesMigrationName, Alias: preferencesMigrationAlias, ImportPath: preferencesMigrationPath})
+		usedAliases[preferencesMigrationAlias] = true
 	}
 	steps = append(steps, migrationStepData{Name: callQueueMigrationName, Alias: "externalcallsmigrate", ImportPath: callQueueMigrationPath})
 	usedAliases["externalcallsmigrate"] = true

@@ -12,6 +12,7 @@ import (
 	auth "webtyp.com/auth"
 	config "webtyp.com/appkitc/tests/fixtureapp/config"
 	accessmigrate "webtyp.com/access/migrate"
+	preferencesmigrate "webtyp.com/preferences/mine/migrate"
 	externalcallsmigrate "webtyp.com/externalcalls/migrate"
 )
 
@@ -21,6 +22,7 @@ var Schema = ddl.Schema{
 	Steps: []ddl.Step{
 		{Name: "access", Run: accessmigrate.Migrate},
 		{Name: "signin_modes", Run: auth.MigrateModes(config.App.SignIn)},
+		{Name: "preferences", Run: preferencesmigrate.Migrate},
 		{Name: "externalcalls", Run: externalcallsmigrate.Migrate},
 	},
 	Removed: Removed,

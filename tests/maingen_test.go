@@ -609,6 +609,9 @@ var App = appkit.App{
 	if !strings.Contains(got, `{Name: "externalcalls", Run: externalcallsmigrate.Migrate}`) {
 		t.Fatalf("the external calls queue table must always be migrated:\n%s", got)
 	}
+	if prefs := strings.Index(got, `{Name: "preferences", Run: preferencesmigrate.Migrate}`); prefs == -1 || prefs > mod1 {
+		t.Fatalf("an app with a sign-in must migrate each person's preferences before its modules:\n%s", got)
+	}
 	modes := strings.Index(got, `{Name: "signin_modes", Run: auth.MigrateModes(config.App.SignIn)}`)
 	if modes == -1 || modes < access || modes > mod1 {
 		t.Fatalf("the tables of the chosen sign-in modes must be migrated right after the users' (D82):\n%s", got)
