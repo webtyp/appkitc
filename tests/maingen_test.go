@@ -276,7 +276,7 @@ var App = appkit.App{
 	// 1. web/server/main.go
 	src, _ := os.ReadFile(got)
 	for _, want := range []string{
-		"backend.Build(config.App, services.Backend, services.Server, env.Get(envDatabase), services.Schema)",
+		"backend.Build(config.App, services.Backend, services.Server, backend.Locations{Database: env.Get(envDatabase), Files: env.Get(envFiles)}, services.Schema)",
 		"Authn: built.Authn, Authorize: built.Authorize, Report: built.Report, Policy: built.Policy",
 		"built.Mount(srv.Router(), devtools.Server(services.Schema)...)",
 	} {

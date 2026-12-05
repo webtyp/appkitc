@@ -84,6 +84,7 @@ const (
 	argPublicDir = "server_public_dir"
 	argNoCache   = "server_no_cache"
 	envDatabase  = "DATABASE_URL"
+	envFiles     = "FILES_LOCATION"
 )
 
 func main() {
@@ -94,7 +95,7 @@ func main() {
 	if publicDir == "" {
 		publicDir = httpd.DefaultPublicDir
 	}
-	built, err := backend.Build(config.App, services.Backend, services.Server, env.Get(envDatabase), services.Schema)
+	built, err := backend.Build(config.App, services.Backend, services.Server, backend.Locations{Database: env.Get(envDatabase), Files: env.Get(envFiles)}, services.Schema)
 	if err != nil {
 		log.Fatal(err)
 	}
