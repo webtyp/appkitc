@@ -17,7 +17,7 @@ require (
 	webtyp.com/layout v0.3.153
 	webtyp.com/mcp v0.3.40
 	webtyp.com/migrate v0.1.9
-	webtyp.com/model v0.2.29
+	webtyp.com/model v0.2.30
 	webtyp.com/preferences v0.0.2
 	webtyp.com/router v0.5.14
 	webtyp.com/rpc v0.2.32
