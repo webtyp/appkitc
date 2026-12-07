@@ -14,7 +14,7 @@ require (
 	webtyp.com/events v0.1.17
 	webtyp.com/externalcalls v0.2.0
 	webtyp.com/fmt v1.0.5
-	webtyp.com/layout v0.3.154
+	webtyp.com/layout v0.3.169
 	webtyp.com/mcp v0.3.45
 	webtyp.com/migrate v0.1.11
 	webtyp.com/model v0.2.30
@@ -67,7 +67,7 @@ require (
 	webtyp.com/definitioncheck v0.0.11 // indirect
 	webtyp.com/disk v0.1.3 // indirect
 	webtyp.com/dom v0.13.35 // indirect
-	webtyp.com/erd v0.0.60 // indirect
+	webtyp.com/erd v0.0.65 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.34 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
