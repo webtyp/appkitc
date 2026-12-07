@@ -24,7 +24,7 @@ require (
 	webtyp.com/server v0.2.150
 	webtyp.com/sqlite v0.3.46
 	webtyp.com/unixid v0.3.1
-	webtyp.com/view v0.6.115
+	webtyp.com/view v0.6.117
 	webtyp.com/webmcp v0.0.4
 )
 
