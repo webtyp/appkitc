@@ -3,7 +3,7 @@ module webtyp.com/appkitc
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.80
+	webtyp.com/access v0.0.81
 	webtyp.com/appkit v0.2.80
 	webtyp.com/auth v0.0.140
 	webtyp.com/command v0.0.4
