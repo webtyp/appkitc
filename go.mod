@@ -8,21 +8,21 @@ require (
 	webtyp.com/auth v0.0.140
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.2
-	webtyp.com/ddl v0.0.59
+	webtyp.com/ddl v0.0.61
 	webtyp.com/devtools v0.0.51
-	webtyp.com/env v0.1.3
+	webtyp.com/env v0.1.5
 	webtyp.com/events v0.1.15
 	webtyp.com/externalcalls v0.2.0
 	webtyp.com/fmt v1.0.5
 	webtyp.com/layout v0.3.154
 	webtyp.com/mcp v0.3.40
-	webtyp.com/migrate v0.1.9
+	webtyp.com/migrate v0.1.11
 	webtyp.com/model v0.2.30
 	webtyp.com/preferences v0.0.2
 	webtyp.com/router v0.5.14
 	webtyp.com/rpc v0.2.32
 	webtyp.com/server v0.2.148
-	webtyp.com/sqlite v0.3.35
+	webtyp.com/sqlite v0.3.46
 	webtyp.com/unixid v0.3.1
 	webtyp.com/view v0.6.107
 	webtyp.com/webmcp v0.0.4
