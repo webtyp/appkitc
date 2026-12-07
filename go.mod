@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	webtyp.com/access v0.0.81
 	webtyp.com/appkit v0.2.82
-	webtyp.com/auth v0.0.181
+	webtyp.com/auth v0.0.184
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.2
 	webtyp.com/ddl v0.0.62
