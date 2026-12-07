@@ -8,7 +8,7 @@ require (
 	webtyp.com/auth v0.0.140
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.2
-	webtyp.com/ddl v0.0.61
+	webtyp.com/ddl v0.0.62
 	webtyp.com/devtools v0.0.51
 	webtyp.com/env v0.1.5
 	webtyp.com/events v0.1.15
