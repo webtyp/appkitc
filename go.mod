@@ -95,7 +95,7 @@ require (
 	webtyp.com/sqlt v0.0.21 // indirect
 	webtyp.com/sse v0.2.70 // indirect
 	webtyp.com/storage v0.2.9 // indirect
-	webtyp.com/svg v0.3.45 // indirect
+	webtyp.com/svg v0.3.46 // indirect
 	webtyp.com/time v0.6.8 // indirect
 	webtyp.com/user v0.3.14 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
