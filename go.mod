@@ -66,7 +66,7 @@ require (
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/definitioncheck v0.0.11 // indirect
 	webtyp.com/disk v0.1.3 // indirect
-	webtyp.com/dom v0.13.35 // indirect
+	webtyp.com/dom v0.13.37 // indirect
 	webtyp.com/erd v0.0.65 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.34 // indirect
