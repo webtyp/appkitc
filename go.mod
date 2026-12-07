@@ -20,7 +20,7 @@ require (
 	webtyp.com/model v0.2.30
 	webtyp.com/preferences v0.0.2
 	webtyp.com/router v0.5.17
-	webtyp.com/rpc v0.2.42
+	webtyp.com/rpc v0.2.44
 	webtyp.com/server v0.2.150
 	webtyp.com/sqlite v0.3.46
 	webtyp.com/unixid v0.3.1
