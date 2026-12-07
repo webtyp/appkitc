@@ -11,7 +11,7 @@ require (
 	webtyp.com/ddl v0.0.62
 	webtyp.com/devtools v0.0.51
 	webtyp.com/env v0.1.5
-	webtyp.com/events v0.1.15
+	webtyp.com/events v0.1.17
 	webtyp.com/externalcalls v0.2.0
 	webtyp.com/fmt v1.0.5
 	webtyp.com/layout v0.3.154
