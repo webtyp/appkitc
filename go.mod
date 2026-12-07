@@ -83,7 +83,7 @@ require (
 	webtyp.com/js v0.1.11 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.10 // indirect
-	webtyp.com/lang v0.1.24 // indirect
+	webtyp.com/lang v0.1.25 // indirect
 	webtyp.com/llm v0.2.7 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/notify v0.2.19 // indirect
