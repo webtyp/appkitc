@@ -58,7 +58,7 @@ require (
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/color v0.1.6 // indirect
-	webtyp.com/components v0.8.87 // indirect
+	webtyp.com/components v0.8.94 // indirect
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/crud v0.0.34 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
