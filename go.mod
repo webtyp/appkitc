@@ -19,7 +19,7 @@ require (
 	webtyp.com/migrate v0.1.11
 	webtyp.com/model v0.2.30
 	webtyp.com/preferences v0.0.2
-	webtyp.com/router v0.5.14
+	webtyp.com/router v0.5.16
 	webtyp.com/rpc v0.2.39
 	webtyp.com/server v0.2.148
 	webtyp.com/sqlite v0.3.46
