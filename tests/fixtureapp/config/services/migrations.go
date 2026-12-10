@@ -14,6 +14,10 @@ import (
 	accessmigrate "webtyp.com/access/migrate"
 	preferencesmigrate "webtyp.com/preferences/mine/migrate"
 	externalcallsmigrate "webtyp.com/externalcalls/migrate"
+	idempotencymigrate "webtyp.com/idempotency/migrate"
+	changelogmigrate "webtyp.com/changelog/migrate"
+	dbsyncmigrate "webtyp.com/dbsync/migrate"
+	crudmigrate "webtyp.com/crud/migrate"
 )
 
 // Schema is the app's database: every module's migration in App.Modules order, and the columns its models
@@ -24,6 +28,10 @@ var Schema = ddl.Schema{
 		{Name: "signin_modes", Run: auth.MigrateModes(config.App.SignIn)},
 		{Name: "preferences", Run: preferencesmigrate.Migrate},
 		{Name: "externalcalls", Run: externalcallsmigrate.Migrate},
+		{Name: "idempotency", Run: idempotencymigrate.Migrate},
+		{Name: "changelog", Run: changelogmigrate.Migrate},
+		{Name: "dbsync", Run: dbsyncmigrate.Migrate},
+		{Name: "versions", Run: crudmigrate.Migrate},
 	},
 	Removed: Removed,
 }

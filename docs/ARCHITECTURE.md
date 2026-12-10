@@ -11,7 +11,7 @@
 | [generate.go](../generate.go) | `GenerateMain`: chooses what to write for the kind of project, writes only files that carry the generated header, upgrades the libraries the templates call when output changed (`UpgradeGeneratedLibraries`). |
 | [templates.go](../templates.go) | The templates, one constant each; the only place that knows what a generated file contains. |
 | [services.go](../services.go) | Refuses an app whose `config/` is not split by side and moves the old `removed.go`. |
-| [migrations.go](../migrations.go) | Builds `config/services/migrations.go` from `App.Modules`. |
+| [migrations.go](../migrations.go) | Builds `config/services/migrations.go` from `App.Modules`. Every app also gets the steps `externalcalls`, `idempotency` (a queued write sent twice is applied once), `changelog` (every change of an offline module is logged) and `dbsync` (each device is registered); the app lists no module for them. |
 | [register_args.go](../register_args.go) | The `Register(...)` call of apps that still use `config/routes.go`. |
 | [tests/fixtureapp/](../tests/fixtureapp) | The smallest compilable app; its generated files are committed and compiled by the tests. |
 

@@ -61,6 +61,20 @@ const (
 	callQueueMigrationPath = "webtyp.com/externalcalls/migrate"
 )
 
+// Every app gets the tables of offline work: appkit always answers a repeated write once (idempotency) and, when a
+// module works offline, logs every change (changelog), registers each device (dbsync), and keeps the versions of the tables that declare KeepVersions (crud). The app lists no module for
+// them.
+const (
+	idempotencyMigrationName = "idempotency"
+	idempotencyMigrationPath = "webtyp.com/idempotency/migrate"
+	changeLogMigrationName   = "changelog"
+	changeLogMigrationPath   = "webtyp.com/changelog/migrate"
+	deviceSyncMigrationName  = "dbsync"
+	deviceSyncMigrationPath  = "webtyp.com/dbsync/migrate"
+	versionsMigrationName    = "versions"
+	versionsMigrationPath    = "webtyp.com/crud/migrate"
+)
+
 func generateMigrationsFile(rootDir string) error {
 	configDir := filepath.Join(rootDir, server.ConfigDir)
 	entries, err := os.ReadDir(configDir)
@@ -156,6 +170,15 @@ func generateMigrationsFile(rootDir string) error {
 	}
 	steps = append(steps, migrationStepData{Name: callQueueMigrationName, Alias: "externalcallsmigrate", ImportPath: callQueueMigrationPath})
 	usedAliases["externalcallsmigrate"] = true
+	for _, st := range []migrationStepData{
+		{Name: idempotencyMigrationName, Alias: "idempotencymigrate", ImportPath: idempotencyMigrationPath},
+		{Name: changeLogMigrationName, Alias: "changelogmigrate", ImportPath: changeLogMigrationPath},
+		{Name: deviceSyncMigrationName, Alias: "dbsyncmigrate", ImportPath: deviceSyncMigrationPath},
+		{Name: versionsMigrationName, Alias: "crudmigrate", ImportPath: versionsMigrationPath},
+	} {
+		steps = append(steps, st)
+		usedAliases[st.Alias] = true
+	}
 
 	for _, ident := range moduleIdents {
 		impPath, ok := identToImport[ident]

@@ -609,6 +609,16 @@ var App = appkit.App{
 	if !strings.Contains(got, `{Name: "externalcalls", Run: externalcallsmigrate.Migrate}`) {
 		t.Fatalf("the external calls queue table must always be migrated:\n%s", got)
 	}
+	for _, step := range []string{
+		`{Name: "idempotency", Run: idempotencymigrate.Migrate}`,
+		`{Name: "changelog", Run: changelogmigrate.Migrate}`,
+		`{Name: "dbsync", Run: dbsyncmigrate.Migrate}`,
+		`{Name: "versions", Run: crudmigrate.Migrate}`,
+	} {
+		if i := strings.Index(got, step); i == -1 || i > mod1 {
+			t.Fatalf("the offline tables must always be migrated before the app's modules (%s):\n%s", step, got)
+		}
+	}
 	if prefs := strings.Index(got, `{Name: "preferences", Run: preferencesmigrate.Migrate}`); prefs == -1 || prefs > mod1 {
 		t.Fatalf("an app with a sign-in must migrate each person's preferences before its modules:\n%s", got)
 	}
