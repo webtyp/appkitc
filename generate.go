@@ -48,6 +48,11 @@ func GenerateMain(rootDir, modulePath string, cfg server.MainConfig) (string, er
 		PlainHTTP:  cfg.PlainHTTP,
 	}
 	data.OpenToAgents = appOpensToAgents(rootDir)
+	data.WorksOffline = appWorksOffline(rootDir)
+	data.Browser = "screens.Browser"
+	if data.WorksOffline {
+		data.Browser = "b"
+	}
 
 	tmplText := mainTemplateText
 	isApp := server.HasApp(rootDir)

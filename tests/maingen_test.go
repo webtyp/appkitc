@@ -304,6 +304,9 @@ var App = appkit.App{
 	if strings.Contains(string(browserMain), "webmcp") {
 		t.Errorf("an app that opens nothing to agents must not ship webmcp:\n%s", browserMain)
 	}
+	if strings.Contains(string(browserMain), "indexdb") {
+		t.Errorf("an app without offline modules must not ship indexdb:\n%s", browserMain)
+	}
 	if !strings.Contains(string(browserMain), "//go:build wasm") || !strings.Contains(string(browserMain), "browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu()))") {
 		t.Errorf("web/browser/main.go must contain //go:build wasm and browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu())):\n%s", browserMain)
 	}
@@ -383,6 +386,45 @@ var App = appkit.App{
 		}
 		if !info.ModTime().Equal(old) {
 			t.Errorf("%s was rewritten with identical content; an unchanged generation must not write", f.name)
+		}
+	}
+}
+
+// An app whose screens declare an offline module gets IndexedDB and the browser's device in its browser main; one
+// without them ships neither.
+func TestGenerateMain_OfflineAppGetsTheDeviceDatabase(t *testing.T) {
+	fakeGo(t)
+	root := t.TempDir()
+	writeModule(t, root, "example.com/app")
+	writeConfigApp(t, root, "package config\n\nimport \"webtyp.com/appkit\"\n\nvar App = appkit.App{}\n")
+	screensSrc := `package screens
+
+import "webtyp.com/appkit/browser"
+
+var Browser = browser.Browser{
+	Modules: []browser.Module{
+		{Name: "agenda"},
+		{Name: "encounter", Offline: buildOffline, LocalScreens: true},
+	},
+}
+`
+	if err := os.WriteFile(filepath.Join(root, "config", "screens", "browser.go"), []byte(screensSrc), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := appkitc.GenerateMain(root, "example.com/app", server.MainConfig{Port: "8080"}); err != nil {
+		t.Fatal(err)
+	}
+	main, err := os.ReadFile(filepath.Join(root, "web", "browser", server.GeneratedMainFilename))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`"webtyp.com/indexdb"`, `"webtyp.com/appkit/frontend"`,
+		"b.Local = indexdb.New", "b.Device = frontend.Device{}",
+		"browser.Run(config.App, b, layoutapp.New(devtools.Menu()))",
+	} {
+		if !strings.Contains(string(main), want) {
+			t.Errorf("an offline app's browser main must contain %q:\n%s", want, main)
 		}
 	}
 }

@@ -6,7 +6,9 @@ type mainTemplateData struct {
 	PublicDir    string
 	PlainHTTP    bool
 	RegisterArgs string
-	OpenToAgents bool // config/app.go declares App.OpenToAgents: the browser main registers their tools (webmcp)
+	OpenToAgents bool   // config/app.go declares App.OpenToAgents: the browser main registers their tools (webmcp)
+	WorksOffline bool   // config/screens sets browser.Module.Offline: the browser main gives screens.Browser IndexedDB and the device
+	Browser      string // what the browser main passes to browser.Run: "screens.Browser", or "b" when it works offline
 }
 
 const runServerTemplateText = `//go:build !wasm
@@ -186,8 +188,14 @@ package main
 
 import (
 	"webtyp.com/appkit/browser"
+{{- if .WorksOffline }}
+	"webtyp.com/appkit/frontend"
+{{- end }}
 	"webtyp.com/devtools"
 	layoutapp "webtyp.com/layout/app"
+{{- if .WorksOffline }}
+	"webtyp.com/indexdb"
+{{- end }}
 {{- if .OpenToAgents }}
 	"webtyp.com/webmcp"
 {{- end }}
@@ -197,18 +205,25 @@ import (
 )
 
 func main() {
+{{- if .WorksOffline }}
+	// A module works offline (config/screens: browser.Module.Offline): the device keeps its copy in IndexedDB (D2) and
+	// the browser gives the tab lock, the storage request, the change stream and the delivery permit (D14, D17).
+	b := screens.Browser
+	b.Local = indexdb.New
+	b.Device = frontend.Device{}
+{{- end }}
 {{- if .OpenToAgents }}
 	// App.OpenToAgents: each screen offers an AI agent the tools of the entities it shows (document.modelContext).
 	tools := devtools.Menu()
-	agentTools, err := webmcp.New(screens.Browser.Caller, config.App)
+	agentTools, err := webmcp.New({{.Browser}}.Caller, config.App)
 	if err != nil {
 		config.App.Log("webmcp:", err) // the server refuses to start for the same reason (appkit.App.AgentOperations)
 	} else {
 		tools.ScreenWatchers = append(tools.ScreenWatchers, agentTools)
 	}
-	browser.Run(config.App, screens.Browser, layoutapp.New(tools))
+	browser.Run(config.App, {{.Browser}}, layoutapp.New(tools))
 {{- else }}
-	browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu()))
+	browser.Run(config.App, {{.Browser}}, layoutapp.New(devtools.Menu()))
 {{- end }}
 }
 `
