@@ -100,7 +100,7 @@ require (
 	webtyp.com/palette v0.0.46 // indirect
 	webtyp.com/print v0.0.4 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
-	webtyp.com/rbac v0.0.75 // indirect
+	webtyp.com/rbac v0.0.78 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
 	webtyp.com/sqlt v0.0.21 // indirect
 	webtyp.com/sse v0.2.70 // indirect
