@@ -420,7 +420,10 @@ var Browser = browser.Browser{
 	}
 	for _, want := range []string{
 		`"webtyp.com/indexdb"`, `"webtyp.com/appkit/frontend"`,
-		"b.Local = indexdb.New", "b.Device = frontend.Device{}",
+		`"webtyp.com/columncipher"`, `keyringbrowser "webtyp.com/keyring/browser"`,
+		`"webtyp.com/model"`, `"webtyp.com/storage"`,
+		"keyringbrowser.OpenSealer(name)", "columncipher.Wrap(raw, sealer)",
+		"b.Device = frontend.Device{}",
 		"browser.Run(config.App, b, layoutapp.New(devtools.Menu()))",
 	} {
 		if !strings.Contains(string(main), want) {

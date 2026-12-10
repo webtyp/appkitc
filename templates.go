@@ -181,7 +181,11 @@ import (
 	"webtyp.com/devtools"
 	layoutapp "webtyp.com/layout/app"
 {{- if .WorksOffline }}
+	"webtyp.com/columncipher"
 	"webtyp.com/indexdb"
+	keyringbrowser "webtyp.com/keyring/browser"
+	"webtyp.com/model"
+	"webtyp.com/storage"
 {{- end }}
 {{- if .OpenToAgents }}
 	"webtyp.com/webmcp"
@@ -196,7 +200,17 @@ func main() {
 	// A module works offline (config/screens: browser.Module.Offline): the device keeps its copy in IndexedDB (D2) and
 	// the browser gives the tab lock, the storage request, the change stream and the delivery permit (D14, D17).
 	b := screens.Browser
-	b.Local = indexdb.New
+	b.Local = func(name string, models ...model.Model) (storage.Conn, error) {
+		raw, err := indexdb.New(name, models...)
+		if err != nil {
+			return nil, err
+		}
+		sealer, err := keyringbrowser.OpenSealer(name)
+		if err != nil {
+			return nil, err
+		}
+		return columncipher.Wrap(raw, sealer)
+	}
 	b.Device = frontend.Device{}
 {{- end }}
 {{- if .OpenToAgents }}
