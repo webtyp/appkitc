@@ -3,8 +3,6 @@
 // Architecture: https://github.com/webtyp/appkit/blob/main/docs/ARCHITECTURE.md
 // To change what is generated: https://github.com/webtyp/appkitc/blob/main/templates.go
 
-//go:build wasm
-
 package main
 
 import (
