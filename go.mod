@@ -15,7 +15,7 @@ require (
 	webtyp.com/devtools v0.0.51
 	webtyp.com/env v0.1.5
 	webtyp.com/events v0.1.17
-	webtyp.com/externalcalls v0.2.0
+	webtyp.com/externalcalls v0.2.39
 	webtyp.com/fmt v1.0.5
 	webtyp.com/idempotency v0.1.35
 	webtyp.com/layout v0.3.177
