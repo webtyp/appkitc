@@ -22,7 +22,7 @@ require (
 	webtyp.com/mcp v0.3.45
 	webtyp.com/migrate v0.1.11
 	webtyp.com/model v0.2.33
-	webtyp.com/preferences v0.0.2
+	webtyp.com/preferences v0.0.27
 	webtyp.com/router v0.5.23
 	webtyp.com/rpc v0.2.52
 	webtyp.com/server v0.2.158
