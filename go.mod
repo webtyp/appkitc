@@ -97,7 +97,7 @@ require (
 	webtyp.com/notify v0.2.19 // indirect
 	webtyp.com/orm v0.12.66 // indirect
 	webtyp.com/outbox v0.1.67 // indirect
-	webtyp.com/palette v0.0.46 // indirect
+	webtyp.com/palette v0.0.47 // indirect
 	webtyp.com/print v0.0.4 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
 	webtyp.com/rbac v0.0.78 // indirect
