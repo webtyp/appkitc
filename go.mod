@@ -12,7 +12,7 @@ require (
 	webtyp.com/crud v0.0.42
 	webtyp.com/dbsync v0.3.109
 	webtyp.com/ddl v0.0.64
-	webtyp.com/devtools v0.0.51
+	webtyp.com/devtools v0.0.147
 	webtyp.com/env v0.1.5
 	webtyp.com/events v0.1.17
 	webtyp.com/externalcalls v0.2.39
