@@ -65,7 +65,7 @@ import (
 	"log"
 
 	"webtyp.com/appkit/backend"
-	"webtyp.com/devtools"
+	devtools "webtyp.com/devtools/backend"
 	"webtyp.com/env"
 	"webtyp.com/server/httpd"
 
@@ -178,7 +178,7 @@ import (
 {{- if .WorksOffline }}
 	"webtyp.com/appkit/frontend"
 {{- end }}
-	"webtyp.com/devtools"
+	devtools "webtyp.com/devtools/frontend"
 	layoutapp "webtyp.com/layout/app"
 {{- if .WorksOffline }}
 	"webtyp.com/columncipher"

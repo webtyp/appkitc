@@ -16,7 +16,8 @@
 | [TestGenerateMain_WritesWebServerMainGo](../tests/maingen_test.go) | GenerateMain_WritesWebServerMainGo |
 | [TestMainGen_UpgradesLibrariesWhenOutputChanges](../tests/maingen_test.go) | MainGen_UpgradesLibrariesWhenOutputChanges |
 | [TestMainGen_RemovedWrittenOnce](../tests/maingen_test.go) | MainGen_RemovedWrittenOnce |
-| [TestMainGen_SignInMigratesAccessFirst](../tests/maingen_test.go) | with App.SignIn: access first, then the tables of the chosen sign-in modes (`auth.MigrateModes`, D82), and the external calls queue table always migrated |
+| [TestMainGen_SignInMigratesAccessFirst](../tests/maingen_test.go) | with Backend.SignIn: access first, then the tables of the chosen sign-in modes (`auth.MigrateModes`, D82), and the external calls queue table always migrated |
 | [TestMaingen_DeletesOldMigrationsFile](../tests/maingen_test.go) | Maingen_DeletesOldMigrationsFile |
 | [TestMaingen_MovesRemovedFileToServices](../tests/maingen_test.go) | Maingen_MovesRemovedFileToServices |
 | [TestMaingen_RefusesAppWithoutServicesPackage](../tests/maingen_test.go) | Maingen_RefusesAppWithoutServicesPackage |
+| [TestMaingen_UsesSideSpecificDevtoolsImports](../tests/maingen_test.go) | web/server imports devtools/backend and web/browser imports devtools/frontend |

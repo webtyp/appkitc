@@ -9,7 +9,7 @@ import (
 	"log"
 
 	"webtyp.com/appkit/backend"
-	"webtyp.com/devtools"
+	devtools "webtyp.com/devtools/backend"
 	"webtyp.com/env"
 	"webtyp.com/server/httpd"
 

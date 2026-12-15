@@ -613,7 +613,7 @@ func TestMainGen_UpgradesLibrariesWhenOutputChanges(t *testing.T) {
 	}
 }
 
-// An app that declares App.SignIn gets the sign-in's tables migrated first: appkit builds the sign-in itself, so the
+// An app that declares Backend.SignIn gets the sign-in's tables migrated first: appkit builds the sign-in itself, so the
 // app lists no module for it and nothing else would create its tables.
 func TestMainGen_SignInMigratesAccessFirst(t *testing.T) {
 	fakeGo(t)
@@ -634,11 +634,28 @@ import (
 )
 
 var App = appkit.App{
-	SignIn:  []auth.Mode{passkey.Mode{Origin: "https://app.example.com"}},
 	Modules: []appkit.Module{mod1.Module},
 }
 `
 	writeConfigApp(t, root, appSrc)
+	backendSrc := `package services
+
+import (
+	"webtyp.com/appkit/backend"
+	"webtyp.com/auth"
+	"webtyp.com/auth/passkey"
+)
+
+var Backend = backend.Backend{
+	SignIn: []auth.Mode{passkey.Mode{Origin: "https://app.example.com"}},
+}
+`
+	if err := os.MkdirAll(filepath.Join(root, "config", "services"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "config", "services", "backend.go"), []byte(backendSrc), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	if _, err := appkitc.GenerateMain(root, "example.com/app", server.MainConfig{Port: "8080", PublicDir: "web/public"}); err != nil {
 		t.Fatal(err)
 	}
@@ -667,7 +684,7 @@ var App = appkit.App{
 	if prefs := strings.Index(got, `{Name: "preferences", Run: preferencesmigrate.Migrate}`); prefs == -1 || prefs > mod1 {
 		t.Fatalf("an app with a sign-in must migrate each person's preferences before its modules:\n%s", got)
 	}
-	modes := strings.Index(got, `{Name: "signin_modes", Run: auth.MigrateModes(config.App.SignIn)}`)
+	modes := strings.Index(got, `{Name: "signin_modes", Run: auth.MigrateModes(Backend.SignIn)}`)
 	if modes == -1 || modes < access || modes > mod1 {
 		t.Fatalf("the tables of the chosen sign-in modes must be migrated right after the users' (D82):\n%s", got)
 	}
@@ -742,5 +759,30 @@ func TestMaingen_DeletesOldMigrationsFile(t *testing.T) {
 	}
 	if !strings.Contains(string(got), "package services") {
 		t.Fatalf("config/services/migrations.go must be package services:\n%s", got)
+	}
+}
+
+func TestMaingen_UsesSideSpecificDevtoolsImports(t *testing.T) {
+	fakeGo(t)
+	root := t.TempDir()
+	writeModule(t, root, "example.com/app")
+	writeConfigApp(t, root, "package config\n\nimport \"webtyp.com/appkit\"\n\nvar App = appkit.App{}\n")
+
+	if _, err := appkitc.GenerateMain(root, "example.com/app", server.MainConfig{Port: "8080"}); err != nil {
+		t.Fatal(err)
+	}
+	srv, err := os.ReadFile(filepath.Join(root, "web", "server", "main.go"))
+	if err != nil {
+		t.Fatalf("reading web/server/main.go: %v", err)
+	}
+	if !strings.Contains(string(srv), `"webtyp.com/devtools/backend"`) {
+		t.Fatalf("web/server/main.go must import webtyp.com/devtools/backend:\n%s", srv)
+	}
+	brw, err := os.ReadFile(filepath.Join(root, "web", "browser", "main.go"))
+	if err != nil {
+		t.Fatalf("reading web/browser/main.go: %v", err)
+	}
+	if !strings.Contains(string(brw), `"webtyp.com/devtools/frontend"`) {
+		t.Fatalf("web/browser/main.go must import webtyp.com/devtools/frontend:\n%s", brw)
 	}
 }

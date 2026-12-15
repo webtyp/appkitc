@@ -30,23 +30,24 @@ type migrationsTemplateData struct {
 	Steps   []migrationStepData
 }
 
-// The app that declares App.SignIn gets the sign-in's tables first: appkit builds the sign-in itself, so the app lists no module for it.
+// The app that declares Backend.SignIn gets the sign-in's tables first: appkit builds the sign-in itself, so the app lists no module for it.
 const (
 	signInMigrationName = "access"
 	signInMigrationPath = "webtyp.com/access/migrate"
 )
 
-// The app that declares App.SignIn also gets the tables of the modes it chose (D82): auth.MigrateModes runs Migrate of
-// each mode that keeps tables (passkey), reading the modes from config.App itself.
+// The app that declares Backend.SignIn also gets the tables of the modes it chose (D82): auth.MigrateModes runs Migrate of
+// each mode that keeps tables (passkey), reading the modes from services.Backend itself.
 const (
 	signInModesMigrationName = "signin_modes"
 	authImportPath           = "webtyp.com/auth"
 	authAlias                = "auth"
-	configAlias              = "config"
-	signInModesRun           = "auth.MigrateModes(config.App.SignIn)"
+	signInModesRun           = "auth.MigrateModes(Backend.SignIn)"
+	fieldSignIn              = "SignIn"
+	typeBackend              = "Backend"
 )
 
-// The app that declares App.SignIn also gets the table of each person's preferences: appkit builds webtyp/preferences
+// The app that declares Backend.SignIn also gets the table of each person's preferences: appkit builds webtyp/preferences
 // itself, so the app lists no module for it.
 const (
 	preferencesMigrationName  = "preferences"
@@ -85,7 +86,7 @@ func generateMigrationsFile(rootDir string) error {
 	fset := token.NewFileSet()
 	var (
 		moduleIdents  []string
-		hasSignIn     bool
+		hasSignIn     = backendHasSignIn(rootDir)
 		identToImport = make(map[string]string)
 	)
 
@@ -137,9 +138,6 @@ func generateMigrationsFile(rootDir string) error {
 							continue
 						}
 						keyIdent, ok := kv.Key.(*ast.Ident)
-						if ok && keyIdent.Name == "SignIn" {
-							hasSignIn = true // the sign-in's tables (users, roles, access) are migrated by access
-						}
 						if !ok || keyIdent.Name != "Modules" {
 							continue
 						}
@@ -213,15 +211,51 @@ func generateMigrationsFile(rootDir string) error {
 	if hasSignIn {
 		modes := migrationStepData{Name: signInModesMigrationName, Run: signInModesRun}
 		data.Steps = append([]migrationStepData{data.Steps[0], modes}, data.Steps[1:]...)
-		data.Imports = append(data.Imports,
-			importData{Alias: authAlias, Path: authImportPath},
-			importData{Alias: configAlias, Path: server.ReadModulePath(rootDir) + "/" + server.ConfigDir})
+		data.Imports = append(data.Imports, importData{Alias: authAlias, Path: authImportPath})
 	}
 	for _, st := range steps {
 		data.Imports = append(data.Imports, importData{Alias: st.Alias, Path: st.ImportPath})
 	}
 	_ = os.Remove(filepath.Join(rootDir, server.GeneratedMigrateDir, "migrations.go"))
 	return writeGenerated(filepath.Join(rootDir, server.ConfigDir, dirServices, "migrations.go"), migrationsTemplateText, data)
+}
+
+// backendHasSignIn reports whether a backend.Backend literal in config/services sets SignIn.
+func backendHasSignIn(rootDir string) bool {
+	dir := filepath.Join(rootDir, server.ConfigDir, dirServices)
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return false
+	}
+	fset := token.NewFileSet()
+	for _, entry := range entries {
+		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".go") || strings.HasSuffix(entry.Name(), "_test.go") {
+			continue
+		}
+		node, err := parser.ParseFile(fset, filepath.Join(dir, entry.Name()), nil, 0)
+		if err != nil {
+			continue
+		}
+		found := false
+		ast.Inspect(node, func(n ast.Node) bool {
+			if found {
+				return false
+			}
+			lit, ok := n.(*ast.CompositeLit)
+			if !ok {
+				return true
+			}
+			if sel, ok := lit.Type.(*ast.SelectorExpr); ok && sel.Sel.Name == typeBackend && setsField(lit, fieldSignIn) {
+				found = true
+				return false
+			}
+			return true
+		})
+		if found {
+			return true
+		}
+	}
+	return false
 }
 
 func packageHasMigrate(rootDir, migratePkgPath, repoPath string) bool {

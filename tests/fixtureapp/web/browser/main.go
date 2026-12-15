@@ -7,7 +7,7 @@ package main
 
 import (
 	"webtyp.com/appkit/browser"
-	"webtyp.com/devtools"
+	devtools "webtyp.com/devtools/frontend"
 	layoutapp "webtyp.com/layout/app"
 	"webtyp.com/webmcp"
 
