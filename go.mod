@@ -3,34 +3,34 @@ module webtyp.com/appkitc
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.108
-	webtyp.com/appkit v0.2.129
-	webtyp.com/auth v0.0.241
+	webtyp.com/access v0.0.109
+	webtyp.com/appkit v0.2.130
+	webtyp.com/auth v0.0.242
 	webtyp.com/changelog v0.2.76
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.6
 	webtyp.com/crud v0.0.55
-	webtyp.com/dbsync v0.3.125
+	webtyp.com/dbsync v0.3.126
 	webtyp.com/ddl v0.0.68
-	webtyp.com/devtools v0.0.160
+	webtyp.com/devtools v0.0.161
 	webtyp.com/env v0.1.7
 	webtyp.com/events v0.1.23
 	webtyp.com/externalcalls v0.2.52
 	webtyp.com/fmt v1.0.5
 	webtyp.com/idempotency v0.1.41
-	webtyp.com/layout v0.3.195
+	webtyp.com/layout v0.3.196
 	webtyp.com/mcp v0.3.57
 	webtyp.com/migrate v0.1.21
 	webtyp.com/model v0.2.37
-	webtyp.com/preferences v0.0.34
+	webtyp.com/preferences v0.0.35
 	webtyp.com/router v0.5.28
 	webtyp.com/rpc v0.2.63
 	webtyp.com/schedule v0.0.4
-	webtyp.com/server v0.2.160
+	webtyp.com/server v0.2.161
 	webtyp.com/sqlite v0.3.55
 	webtyp.com/unixid v0.3.7
-	webtyp.com/view v0.6.135
-	webtyp.com/webmcp v0.0.68
+	webtyp.com/view v0.6.136
+	webtyp.com/webmcp v0.0.69
 )
 
 require (
@@ -73,7 +73,7 @@ require (
 	webtyp.com/device v0.1.4 // indirect
 	webtyp.com/disk v0.1.3 // indirect
 	webtyp.com/document v0.0.7 // indirect
-	webtyp.com/dom v0.13.46 // indirect
+	webtyp.com/dom v0.13.47 // indirect
 	webtyp.com/erd v0.0.86 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.34 // indirect
@@ -86,7 +86,7 @@ require (
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/gorun v0.0.29 // indirect
 	webtyp.com/html v0.0.36 // indirect
-	webtyp.com/icons v0.0.60 // indirect
+	webtyp.com/icons v0.0.61 // indirect
 	webtyp.com/image v0.1.30 // indirect
 	webtyp.com/indexdb v0.7.27 // indirect
 	webtyp.com/input v0.2.20 // indirect
@@ -95,14 +95,14 @@ require (
 	webtyp.com/keyring v0.2.12 // indirect
 	webtyp.com/lang v0.1.25 // indirect
 	webtyp.com/llm v0.2.7 // indirect
-	webtyp.com/media v0.0.53 // indirect
+	webtyp.com/media v0.0.54 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/notify v0.2.19 // indirect
 	webtyp.com/orm v0.12.78 // indirect
 	webtyp.com/outbox v0.1.80 // indirect
-	webtyp.com/palette v0.0.47 // indirect
+	webtyp.com/palette v0.0.51 // indirect
 	webtyp.com/print v0.0.6 // indirect
-	webtyp.com/pwa v0.2.64 // indirect
+	webtyp.com/pwa v0.2.65 // indirect
 	webtyp.com/rbac v0.0.91 // indirect
 	webtyp.com/securityevent v0.0.12 // indirect
 	webtyp.com/sqlt v0.0.35 // indirect
