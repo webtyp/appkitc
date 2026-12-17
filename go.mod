@@ -4,13 +4,13 @@ go 1.27.4
 
 require (
 	webtyp.com/access v0.0.106
-	webtyp.com/appkit v0.2.126
+	webtyp.com/appkit v0.2.127
 	webtyp.com/auth v0.0.239
 	webtyp.com/changelog v0.2.74
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.6
 	webtyp.com/crud v0.0.54
-	webtyp.com/dbsync v0.3.122
+	webtyp.com/dbsync v0.3.123
 	webtyp.com/ddl v0.0.67
 	webtyp.com/devtools v0.0.158
 	webtyp.com/env v0.1.7
@@ -29,8 +29,8 @@ require (
 	webtyp.com/server v0.2.160
 	webtyp.com/sqlite v0.3.54
 	webtyp.com/unixid v0.3.7
-	webtyp.com/view v0.6.133
-	webtyp.com/webmcp v0.0.64
+	webtyp.com/view v0.6.134
+	webtyp.com/webmcp v0.0.66
 )
 
 require (
@@ -73,7 +73,7 @@ require (
 	webtyp.com/device v0.1.4 // indirect
 	webtyp.com/disk v0.1.3 // indirect
 	webtyp.com/document v0.0.7 // indirect
-	webtyp.com/dom v0.13.45 // indirect
+	webtyp.com/dom v0.13.46 // indirect
 	webtyp.com/erd v0.0.85 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.34 // indirect
@@ -103,10 +103,10 @@ require (
 	webtyp.com/palette v0.0.47 // indirect
 	webtyp.com/print v0.0.6 // indirect
 	webtyp.com/pwa v0.2.64 // indirect
-	webtyp.com/rbac v0.0.88 // indirect
+	webtyp.com/rbac v0.0.89 // indirect
 	webtyp.com/securityevent v0.0.12 // indirect
 	webtyp.com/sqlt v0.0.34 // indirect
-	webtyp.com/sse v0.2.80 // indirect
+	webtyp.com/sse v0.2.81 // indirect
 	webtyp.com/storage v0.2.15 // indirect
 	webtyp.com/svg v0.3.46 // indirect
 	webtyp.com/time v0.6.8 // indirect
