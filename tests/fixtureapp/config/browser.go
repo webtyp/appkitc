@@ -1,5 +1,5 @@
 
-package screens
+package config
 
 import (
 	"webtyp.com/appkit/browser"
@@ -13,7 +13,7 @@ import (
 // Browser is what runs in the browser of the fixture app: no module screens, the passkey entry screen (wasm only:
 // WebAuthn exists only in a browser).
 //
-// Example: browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu()))
+// Example: browser.Run(config.App, config.Browser, layoutapp.New(devtools.Menu()))
 var Browser = browser.Browser{
 	Caller: rpc.NewCaller(""),
 	NewIDs: func() (model.IDGenerator, error) { return unixid.NewUnixID() },

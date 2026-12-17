@@ -23,10 +23,10 @@
 
 ## This repo
 
-`appkitc` is a **development tool**: it writes the `main` files of a webtyp appkit app (`web/server`, `web/browser`, `migrate`, `config/services`). It never runs in production and no app imports it: each app pins it with a `tool` line in its `go.mod` and `webtyp dev` runs `go tool appkitc`.
+`appkitc` is a **development tool**: it writes the `main` files of a webtyp appkit app (`web/server`, `web/browser`, `migrate`, `config/backend`). It never runs in production and no app imports it: each app pins it with a `tool` line in its `go.mod` and `webtyp dev` runs `go tool appkitc`.
 
 - **Stdlib is legitimate here.** This repo runs on the developer's machine, never in the browser or in a server binary: keep `fmt`, `os`, `text/template`, `go/ast` as they are. Do NOT "fix" them to `webtyp/fmt`. (The files under `tests/fixtureapp/` are the exception: they are an app, so they use `webtyp/fmt`.)
 - **Dependency direction:** `appkitc` imports `webtyp.com/server` (project detection, `MainConfig`, flag names) and the libraries the templates call; neither `server` nor `appkit` may ever import `appkitc`.
-- **`tests/fixtureapp/` is a compiled fixture.** Its hand-written files (`config/app.go`, `config/services/{backend,mcp,server}.go`, `config/screens/browser.go`) are edited by hand; its generated files (`web/server/main.go`, `web/browser/main.go`, `migrate/main.go`, `config/services/{migrations,removed}.go`) are goldens: never edit them by hand, regenerate with `APPKITC_UPDATE_FIXTURE=1 gotest`.
+- **`tests/fixtureapp/` is a compiled fixture.** Its hand-written files (`config/app.go`, `config/backend/{backend,mcp,server}.go`, `config/browser.go`) are edited by hand; its generated files (`web/server/main.go`, `web/browser/main.go`, `migrate/main.go`, `config/backend/{migrations,removed}.go`) are goldens: never edit them by hand, regenerate with `APPKITC_UPDATE_FIXTURE=1 gotest`.
 - **Templates change only together with the library API they call.** A template that does not compile against the libraries in `go.mod` must fail `gotest` here, never in an app.
 - Never write `go.mod`/`go.sum` lines by hand: only `go get` and `go mod tidy`.

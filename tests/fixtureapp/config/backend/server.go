@@ -1,5 +1,5 @@
 
-package services
+package backend
 
 import (
 	"webtyp.com/appkit/backend"
@@ -10,7 +10,7 @@ import (
 
 // Server is what only the native server decides: the database driver and how ids are made.
 //
-// Example: built, err := backend.Build(config.App, services.Backend, services.Server, dsn, services.Schema)
+// Example: built, err := backend.Build(config.App, appbackend.Backend, appbackend.Server, dsn, appbackend.Schema)
 var Server = backend.Server{
 	Database: sqlite.Open,
 	NewIDs:   func() (model.IDGenerator, error) { return unixid.NewUnixID() },

@@ -11,17 +11,17 @@ import (
 	"webtyp.com/server"
 )
 
-// fieldOffline is the field of browser.Module that builds a module over the device's database: when config/screens
-// sets it, the browser main gives screens.Browser the IndexedDB database and the browser's device (appkit/frontend).
+// fieldOffline is the field of browser.Module that builds a module over the device's database: when config
+// sets it, the browser main gives config.Browser the IndexedDB database and the browser's device (appkit/frontend).
 const fieldOffline = "Offline"
 
 // typeModule is browser.Module, the literal that carries Offline.
 const typeModule = "Module"
 
-// appWorksOffline tells whether a browser.Module literal in config/screens sets Offline. The modules are usually the
+// appWorksOffline tells whether a browser.Module literal in config sets Offline. The modules are usually the
 // untyped elements of `Modules: []browser.Module{…}`, so the slice literal is checked too.
 func appWorksOffline(rootDir string) bool {
-	dir := filepath.Join(rootDir, server.ConfigDir, dirScreens)
+	dir := filepath.Join(rootDir, server.ConfigDir)
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return false

@@ -7,7 +7,7 @@
 | [TestFixtureApp_MainsDoNotImportTheGenerator](../tests/fixtureapp_test.go) | FixtureApp_MainsDoNotImportTheGenerator |
 | [TestFixtureApp_ServerAndMigrateMainsCompile](../tests/fixtureapp_test.go) | FixtureApp_ServerAndMigrateMainsCompile |
 | [TestGenerateMain_App](../tests/maingen_test.go) | GenerateMain_App |
-| [TestGenerateMain_OfflineAppGetsTheDeviceDatabase](../tests/maingen_test.go) | an app whose config/screens sets browser.Module.Offline gets IndexedDB and frontend.Device in its browser main |
+| [TestGenerateMain_OfflineAppGetsTheDeviceDatabase](../tests/maingen_test.go) | an app whose config sets browser.Module.Offline gets IndexedDB and frontend.Device in its browser main |
 | [TestGenerateMain_HandWrittenNotTouched](../tests/maingen_test.go) | GenerateMain_HandWrittenNotTouched |
 | [TestGenerateMain_Idempotent](../tests/maingen_test.go) | GenerateMain_Idempotent |
 | [TestGenerateMain_OldHeaderRewritten](../tests/maingen_test.go) | GenerateMain_OldHeaderRewritten |
@@ -17,7 +17,8 @@
 | [TestMainGen_UpgradesLibrariesWhenOutputChanges](../tests/maingen_test.go) | MainGen_UpgradesLibrariesWhenOutputChanges |
 | [TestMainGen_RemovedWrittenOnce](../tests/maingen_test.go) | MainGen_RemovedWrittenOnce |
 | [TestMainGen_SignInMigratesAccessFirst](../tests/maingen_test.go) | with Backend.SignIn: access first, then the tables of the chosen sign-in modes (`auth.MigrateModes`, D82), and the external calls queue table always migrated |
-| [TestMaingen_DeletesOldMigrationsFile](../tests/maingen_test.go) | Maingen_DeletesOldMigrationsFile |
-| [TestMaingen_MovesRemovedFileToServices](../tests/maingen_test.go) | Maingen_MovesRemovedFileToServices |
+| [TestMainGen_OldConfigLayoutRefused](../tests/maingen_test.go) | an app with config/services or config/screens receives ErrOldConfigLayout and no file is written |
+| [TestMainGen_ScreensInConfigRoot](../tests/maingen_test.go) | config/browser.go with Offline generates config.Browser and IndexedDB in the browser main |
 | [TestMaingen_RefusesAppWithoutServicesPackage](../tests/maingen_test.go) | Maingen_RefusesAppWithoutServicesPackage |
 | [TestMaingen_UsesSideSpecificDevtoolsImports](../tests/maingen_test.go) | web/server imports devtools/backend and web/browser imports devtools/frontend |
+| [TestGenerateMain_ServerUsesHttpdFromEnv](../tests/maingen_test.go) | web/server/main.go calls httpd.FromEnv() |

@@ -49,10 +49,7 @@ func GenerateMain(rootDir, modulePath string, cfg server.MainConfig) (string, er
 	}
 	data.OpenToAgents = appOpensToAgents(rootDir)
 	data.WorksOffline = appWorksOffline(rootDir)
-	data.Browser = "screens.Browser"
-	if data.WorksOffline {
-		data.Browser = "b"
-	}
+	data.Browser = "b"
 
 	tmplText := mainTemplateText
 	isApp := server.HasApp(rootDir)
@@ -62,13 +59,13 @@ func GenerateMain(rootDir, modulePath string, cfg server.MainConfig) (string, er
 		appFiles = []string{
 			absPath,
 			filepath.Join(rootDir, "web", "browser", server.GeneratedMainFilename),
-			filepath.Join(rootDir, server.ConfigDir, dirServices, "migrations.go"),
+			filepath.Join(rootDir, server.ConfigDir, dirBackend, "migrations.go"),
 			filepath.Join(rootDir, server.GeneratedMigrateDir, server.GeneratedMainFilename),
 		}
 		before = readFiles(appFiles)
 	}
 	if isApp {
-		if err := moveToServices(rootDir); err != nil {
+		if err := checkConfigLayout(rootDir); err != nil {
 			return "", err
 		}
 		tmplText = appServerTemplateText
@@ -81,7 +78,7 @@ func GenerateMain(rootDir, modulePath string, cfg server.MainConfig) (string, er
 		if err := writeGenerated(filepath.Join(rootDir, server.GeneratedMigrateDir, server.GeneratedMainFilename), migrateTemplateText, data); err != nil {
 			return "", err
 		}
-		if err := writeOnce(filepath.Join(rootDir, server.ConfigDir, dirServices, GeneratedRemovedFile), removedTemplateText); err != nil {
+		if err := writeOnce(filepath.Join(rootDir, RemovedFile), removedTemplateText); err != nil {
 			return "", err
 		}
 	} else if server.HasRunServer(rootDir) {

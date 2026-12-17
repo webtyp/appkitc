@@ -14,7 +14,7 @@ import (
 	"webtyp.com/server/httpd"
 
 	"webtyp.com/appkitc/tests/fixtureapp/config"
-	"webtyp.com/appkitc/tests/fixtureapp/config/services"
+	appbackend "webtyp.com/appkitc/tests/fixtureapp/config/backend"
 )
 
 // Process arguments the dev environment and the self-host supervisor pass to this binary.
@@ -34,15 +34,18 @@ func main() {
 	if publicDir == "" {
 		publicDir = httpd.DefaultPublicDir
 	}
-	built, err := backend.Build(config.App, services.Backend, services.Server, backend.Locations{Database: env.Get(envDatabase), Files: env.Get(envFiles)}, services.Schema)
+	built, err := backend.Build(config.App, appbackend.Backend, appbackend.Server, backend.Locations{Database: env.Get(envDatabase), Files: env.Get(envFiles)}, appbackend.Schema)
 	if err != nil {
 		log.Fatal(err)
 	}
-	srv := httpd.New(httpd.Config{
-		Port: port, PublicDir: publicDir, Gzip: true, NoCache: env.Arg(argNoCache) == "true", Health: true,
-		Logger: config.App.Log, Authn: built.Authn, Authorize: built.Authorize, Report: built.Report, Policy: built.Policy,
-	})
-	if err := built.Mount(srv.Router(), devtools.Server(services.Schema)...); err != nil {
+	cfg, err := httpd.FromEnv()
+	if err != nil {
+		log.Fatal(err)
+	}
+	cfg.Port, cfg.PublicDir, cfg.Gzip, cfg.NoCache, cfg.Health = port, publicDir, true, env.Arg(argNoCache) == "true", true
+	cfg.Logger, cfg.Authn, cfg.Authorize, cfg.Report, cfg.Policy = config.App.Log, built.Authn, built.Authorize, built.Report, built.Policy
+	srv := httpd.New(cfg)
+	if err := built.Mount(srv.Router(), devtools.Server(appbackend.Schema)...); err != nil {
 		log.Fatal(err)
 	}
 	if _, err := srv.Handler(); err != nil {

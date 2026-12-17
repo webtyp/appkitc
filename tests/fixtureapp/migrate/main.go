@@ -12,7 +12,7 @@ import (
 
 	"webtyp.com/migrate"
 
-	"webtyp.com/appkitc/tests/fixtureapp/config/services"
+	appbackend "webtyp.com/appkitc/tests/fixtureapp/config/backend"
 )
 
 func main() {
@@ -20,12 +20,12 @@ func main() {
 	drop := flag.String(migrate.FlagDrop, "", "drop one column, data included: table.column")
 	flag.Parse()
 	if *drop != "" {
-		if err := migrate.Drop(services.Server.Database, services.Schema, *drop); err != nil {
+		if err := migrate.Drop(appbackend.Server.Database, appbackend.Schema, *drop); err != nil {
 			log.Fatal(err)
 		}
 		return
 	}
-	left, err := migrate.App(services.Server.Database, log.Println, services.Schema)
+	left, err := migrate.App(appbackend.Server.Database, log.Println, appbackend.Schema)
 	if err != nil {
 		log.Fatal(err)
 	}

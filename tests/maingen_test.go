@@ -113,8 +113,8 @@ func TestGenerateMain_PlainHTTPAndNoCARoute(t *testing.T) {
 	}
 
 	code := string(src)
-	if !strings.Contains(code, "PlainHTTP: false") {
-		t.Errorf("generated main does not contain PlainHTTP: false:\n%s", code)
+	if !strings.Contains(code, "PlainHTTP = false") {
+		t.Errorf("generated main does not contain PlainHTTP = false:\n%s", code)
 	}
 	if strings.Contains(code, "CAPath") {
 		t.Errorf("generated main unexpectedly contains CAPath:\n%s", code)
@@ -202,16 +202,11 @@ func TestEscapeHatch_UserMainNotOverwritten(t *testing.T) {
 	}
 }
 
-// writeConfigApp writes config/app.go and creates the config/services and config/screens folders required by maingen.
+// writeConfigApp writes config/app.go and creates the config/backend folder required by maingen.
 func writeConfigApp(t *testing.T, root, appSrc string) {
 	t.Helper()
-	for _, dir := range []string{
-		filepath.Join(root, "config", "services"),
-		filepath.Join(root, "config", "screens"),
-	} {
-		if err := os.MkdirAll(dir, 0o755); err != nil {
-			t.Fatal(err)
-		}
+	if err := os.MkdirAll(filepath.Join(root, "config", "backend"), 0o755); err != nil {
+		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(root, "config", "app.go"), []byte(appSrc), 0o644); err != nil {
 		t.Fatal(err)
@@ -219,7 +214,7 @@ func writeConfigApp(t *testing.T, root, appSrc string) {
 }
 
 // TestGenerateMain_App: a project whose config/ declares `var App` (one
-// appkit.App) gets server main, migrate main, browser main, and config/services/migrations.go.
+// appkit.App) gets server main, migrate main, browser main, and config/backend/migrations.go.
 func TestGenerateMain_App(t *testing.T) {
 	fakeGo(t)
 	root := t.TempDir()
@@ -276,9 +271,9 @@ var App = appkit.App{
 	// 1. web/server/main.go
 	src, _ := os.ReadFile(got)
 	for _, want := range []string{
-		"backend.Build(config.App, services.Backend, services.Server, backend.Locations{Database: env.Get(envDatabase), Files: env.Get(envFiles)}, services.Schema)",
-		"Authn: built.Authn, Authorize: built.Authorize, Report: built.Report, Policy: built.Policy",
-		"built.Mount(srv.Router(), devtools.Server(services.Schema)...)",
+		"backend.Build(config.App, appbackend.Backend, appbackend.Server, backend.Locations{Database: env.Get(envDatabase), Files: env.Get(envFiles)}, appbackend.Schema)",
+		"cfg.Logger, cfg.Authn, cfg.Authorize, cfg.Report, cfg.Policy = config.App.Log, built.Authn, built.Authorize, built.Report, built.Policy",
+		"built.Mount(srv.Router(), devtools.Server(appbackend.Schema)...)",
 	} {
 		if !strings.Contains(string(src), want) {
 			t.Errorf("server main must contain %q (it creates the HTTP server between Build and Mount):\n%s", want, src)
@@ -290,8 +285,8 @@ var App = appkit.App{
 	if err != nil {
 		t.Fatalf("migrate/main.go not generated: %v", err)
 	}
-	if !strings.Contains(string(mig), "migrate.App(services.Server.Database, log.Println, services.Schema)") ||
-		!strings.Contains(string(mig), "migrate.Drop(services.Server.Database, services.Schema, *drop)") ||
+	if !strings.Contains(string(mig), "migrate.App(appbackend.Server.Database, log.Println, appbackend.Schema)") ||
+		!strings.Contains(string(mig), "migrate.Drop(appbackend.Server.Database, appbackend.Schema, *drop)") ||
 		!strings.Contains(string(mig), "flag.Bool(migrate.FlagPlan,") {
 		t.Errorf("migrate main must call migrate.App:\n%s", mig)
 	}
@@ -307,35 +302,38 @@ var App = appkit.App{
 	if strings.Contains(string(browserMain), "indexdb") {
 		t.Errorf("an app without offline modules must not ship indexdb:\n%s", browserMain)
 	}
-	if strings.Contains(string(browserMain), "//go:build") || !strings.Contains(string(browserMain), "browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu()))") {
-		t.Errorf("web/browser/main.go must not contain //go:build and must call browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu())):\n%s", browserMain)
+	if strings.Contains(string(browserMain), "//go:build") || !strings.Contains(string(browserMain), "browser.Run(config.App, b, layoutapp.New(devtools.Menu()))") {
+		t.Errorf("web/browser/main.go must not contain //go:build and must call browser.Run(config.App, b, layoutapp.New(devtools.Menu())):\n%s", browserMain)
+	}
+	if !strings.Contains(string(browserMain), "b.Device = frontend.Device{}") {
+		t.Errorf("web/browser/main.go must give the browser device:\n%s", browserMain)
 	}
 
-	// 4. config/services/migrations.go
-	migrationsFile, err := os.ReadFile(filepath.Join(root, "config", "services", "migrations.go"))
+	// 4. config/backend/migrations.go
+	migrationsFile, err := os.ReadFile(filepath.Join(root, "config", "backend", "migrations.go"))
 	if err != nil {
-		t.Fatalf("config/services/migrations.go not generated: %v", err)
+		t.Fatalf("config/backend/migrations.go not generated: %v", err)
 	}
 	migStr := string(migrationsFile)
 	if strings.Contains(migStr, "//go:build") {
-		t.Errorf("config/services/migrations.go must not contain //go:build:\n%s", migStr)
+		t.Errorf("config/backend/migrations.go must not contain //go:build:\n%s", migStr)
 	}
-	if !strings.Contains(migStr, "package services") {
-		t.Errorf("config/services/migrations.go must be package services:\n%s", migStr)
+	if !strings.Contains(migStr, "package backend") {
+		t.Errorf("config/backend/migrations.go must be package backend:\n%s", migStr)
 	}
 	if !strings.Contains(migStr, `{Name: "mod1", Run: mod1migrate.Migrate}`) {
-		t.Errorf("config/services/migrations.go missing mod1:\n%s", migStr)
+		t.Errorf("config/backend/migrations.go missing mod1:\n%s", migStr)
 	}
 	if strings.Contains(migStr, "mod2") {
-		t.Errorf("config/services/migrations.go unexpectedly contains mod2 (which has no migrate package):\n%s", migStr)
+		t.Errorf("config/backend/migrations.go unexpectedly contains mod2 (which has no migrate package):\n%s", migStr)
 	}
 	if !strings.Contains(migStr, `{Name: "mod3", Run: mod3migrate.Migrate}`) {
-		t.Errorf("config/services/migrations.go missing mod3:\n%s", migStr)
+		t.Errorf("config/backend/migrations.go missing mod3:\n%s", migStr)
 	}
 	idx1 := strings.Index(migStr, `{Name: "mod1"`)
 	idx3 := strings.Index(migStr, `{Name: "mod3"`)
 	if idx1 == -1 || idx3 == -1 || idx1 >= idx3 {
-		t.Errorf("expected mod1 before mod3 in config/services/migrations.go:\n%s", migStr)
+		t.Errorf("expected mod1 before mod3 in config/backend/migrations.go:\n%s", migStr)
 	}
 	if _, err := os.Stat(filepath.Join(root, server.GeneratedMigrateDir, "migrations.go")); !os.IsNotExist(err) {
 		t.Errorf("migrate/migrations.go must NOT exist")
@@ -350,7 +348,7 @@ var App = appkit.App{
 		{"web/server/main.go", string(src), "the server binary of this app; dev tools (database diagram, API explorer) come from webtyp.com/devtools and exist only with -tags dev."},
 		{"web/browser/main.go", string(browserMain), "the browser (wasm) binary of this app; the «Developer tools» menu comes from webtyp.com/devtools and exists only with -tags dev; the chassis (webtyp.com/layout) is chosen here, by the app, and by no module."},
 		{"migrate/main.go", string(mig), "the migration binary: webtyp dev runs it on start and when a model or go.mod changes; the self-host supervisor runs it before each new version (webtyp.com/migrate)."},
-		{"config/services/migrations.go", migStr, "the migrations of App.Modules in the same order, read by migrate/main.go and by the dev database diagram."},
+		{"config/backend/migrations.go", migStr, "the migrations of App.Modules in the same order, read by migrate/main.go and by the dev database diagram."},
 	}
 	for _, f := range files {
 		if !strings.HasPrefix(f.content, "// Code generated by webtyp.com/appkitc") {
@@ -397,7 +395,7 @@ func TestGenerateMain_OfflineAppGetsTheDeviceDatabase(t *testing.T) {
 	root := t.TempDir()
 	writeModule(t, root, "example.com/app")
 	writeConfigApp(t, root, "package config\n\nimport \"webtyp.com/appkit\"\n\nvar App = appkit.App{}\n")
-	screensSrc := `package screens
+	screensSrc := `package config
 
 import "webtyp.com/appkit/browser"
 
@@ -408,7 +406,7 @@ var Browser = browser.Browser{
 	},
 }
 `
-	if err := os.WriteFile(filepath.Join(root, "config", "screens", "browser.go"), []byte(screensSrc), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "config", "browser.go"), []byte(screensSrc), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := appkitc.GenerateMain(root, "example.com/app", server.MainConfig{Port: "8080"}); err != nil {
@@ -419,16 +417,16 @@ var Browser = browser.Browser{
 		t.Fatal(err)
 	}
 	for _, want := range []string{
-		`"webtyp.com/indexdb"`, `"webtyp.com/appkit/frontend"`,
-		`"webtyp.com/columncipher"`, `keyringbrowser "webtyp.com/keyring/browser"`,
-		`"webtyp.com/model"`, `"webtyp.com/storage"`,
-		"keyringbrowser.OpenSealer(name)", "columncipher.Wrap(raw, sealer)",
+		`"webtyp.com/appkit/frontend"`,
 		"b.Device = frontend.Device{}",
 		"browser.Run(config.App, b, layoutapp.New(devtools.Menu()))",
 	} {
 		if !strings.Contains(string(main), want) {
 			t.Errorf("an offline app's browser main must contain %q:\n%s", want, main)
 		}
+	}
+	if strings.Contains(string(main), "b.Local") {
+		t.Errorf("an offline app's browser main must not contain b.Local:\n%s", main)
 	}
 }
 
@@ -483,7 +481,7 @@ var App = appkit.App{}
 	checkRewritten(got, "web/server/main.go")
 	checkRewritten(filepath.Join(browserDir, "main.go"), "web/browser/main.go")
 	checkRewritten(filepath.Join(migrateDir, "main.go"), "migrate/main.go")
-	checkRewritten(filepath.Join(root, "config", "services", "migrations.go"), "config/services/migrations.go")
+	checkRewritten(filepath.Join(root, "config", "backend", "migrations.go"), "config/backend/migrations.go")
 }
 
 func TestGenerateMain_HandWrittenNotTouched(t *testing.T) {
@@ -527,7 +525,7 @@ var App = appkit.App{}
 	}
 }
 
-// TestMainGen_RemovedWrittenOnce: an app gets config/services/removed.go with an empty list, and a later
+// TestMainGen_RemovedWrittenOnce: an app gets config/backend/removed.go with an empty list, and a later
 // generation never overwrites what webtyp dev wrote there.
 func TestMainGen_RemovedWrittenOnce(t *testing.T) {
 	fakeGo(t)
@@ -536,17 +534,17 @@ func TestMainGen_RemovedWrittenOnce(t *testing.T) {
 	writeModule(t, root, modulePath)
 	appSrc := "package config\n\nimport \"webtyp.com/appkit\"\n\nvar App = appkit.App{}\n"
 	writeConfigApp(t, root, appSrc)
-	removed := filepath.Join(root, "config", "services", appkitc.GeneratedRemovedFile)
+	removed := filepath.Join(root, appkitc.RemovedFile)
 
 	if _, err := appkitc.GenerateMain(root, modulePath, server.MainConfig{Port: "8080"}); err != nil {
 		t.Fatal(err)
 	}
 	first, err := os.ReadFile(removed)
 	if err != nil {
-		t.Fatalf("config/services/removed.go not generated: %v", err)
+		t.Fatalf("config/backend/removed.go not generated: %v", err)
 	}
 	if !strings.Contains(string(first), "var Removed = []ddl.Removed{}") || !server.IsGenerated(string(first)) {
-		t.Fatalf("config/services/removed.go must hold an empty generated list:\n%s", first)
+		t.Fatalf("config/backend/removed.go must hold an empty generated list:\n%s", first)
 	}
 
 	answered := strings.Replace(string(first), "[]ddl.Removed{}", `[]ddl.Removed{{Table: "holiday", Column: "label", MovedTo: "name"}}`, 1)
@@ -557,7 +555,7 @@ func TestMainGen_RemovedWrittenOnce(t *testing.T) {
 		t.Fatal(err)
 	}
 	if got, _ := os.ReadFile(removed); string(got) != answered {
-		t.Fatalf("a second generation overwrote config/services/removed.go:\n%s", got)
+		t.Fatalf("a second generation overwrote config/backend/removed.go:\n%s", got)
 	}
 }
 
@@ -638,7 +636,7 @@ var App = appkit.App{
 }
 `
 	writeConfigApp(t, root, appSrc)
-	backendSrc := `package services
+	backendSrc := `package backend
 
 import (
 	"webtyp.com/appkit/backend"
@@ -650,16 +648,16 @@ var Backend = backend.Backend{
 	SignIn: []auth.Mode{passkey.Mode{Origin: "https://app.example.com"}},
 }
 `
-	if err := os.MkdirAll(filepath.Join(root, "config", "services"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, "config", "backend"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(root, "config", "services", "backend.go"), []byte(backendSrc), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "config", "backend", "backend.go"), []byte(backendSrc), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := appkitc.GenerateMain(root, "example.com/app", server.MainConfig{Port: "8080", PublicDir: "web/public"}); err != nil {
 		t.Fatal(err)
 	}
-	data, err := os.ReadFile(filepath.Join(root, "config", "services", "migrations.go"))
+	data, err := os.ReadFile(filepath.Join(root, "config", "backend", "migrations.go"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -676,6 +674,7 @@ var Backend = backend.Backend{
 		`{Name: "changelog", Run: changelogmigrate.Migrate}`,
 		`{Name: "dbsync", Run: dbsyncmigrate.Migrate}`,
 		`{Name: "versions", Run: crudmigrate.Migrate}`,
+		`{Name: "schedule", Run: schedulemigrate.Migrate}`,
 	} {
 		if i := strings.Index(got, step); i == -1 || i > mod1 {
 			t.Fatalf("the offline tables must always be migrated before the app's modules (%s):\n%s", step, got)
@@ -703,62 +702,64 @@ func TestMaingen_RefusesAppWithoutServicesPackage(t *testing.T) {
 	}
 
 	_, err := appkitc.GenerateMain(root, "example.com/app", server.MainConfig{Port: "8080"})
-	if !errors.Is(err, appkitc.ErrNoServicesPackage) {
-		t.Fatalf("want ErrNoServicesPackage, got %v", err)
+	if err == nil || !strings.Contains(err.Error(), "config/backend") {
+		t.Fatalf("want error naming config/backend, got %v", err)
 	}
 	if _, statErr := os.Stat(filepath.Join(root, "web", "browser", "main.go")); !os.IsNotExist(statErr) {
 		t.Fatalf("web/browser/main.go must not be written on error")
 	}
 }
 
-func TestMaingen_MovesRemovedFileToServices(t *testing.T) {
+func TestMainGen_OldConfigLayoutRefused(t *testing.T) {
 	fakeGo(t)
 	root := t.TempDir()
 	writeModule(t, root, "example.com/app")
+	if err := os.MkdirAll(filepath.Join(root, "config", "services"), 0o755); err != nil {
+		t.Fatal(err)
+	}
 	appSrc := "package config\n\nimport \"webtyp.com/appkit\"\n\nvar App = appkit.App{}\n"
-	writeConfigApp(t, root, appSrc)
-	oldRemoved := "package config\n\nimport \"webtyp.com/ddl\"\n\nvar Removed = []ddl.Removed{{Table: \"t\", Column: \"c\"}}\n"
-	if err := os.WriteFile(filepath.Join(root, "config", appkitc.GeneratedRemovedFile), []byte(oldRemoved), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "config", "app.go"), []byte(appSrc), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
-	if _, err := appkitc.GenerateMain(root, "example.com/app", server.MainConfig{Port: "8080"}); err != nil {
-		t.Fatal(err)
+	_, err := appkitc.GenerateMain(root, "example.com/app", server.MainConfig{Port: "8080"})
+	if !errors.Is(err, appkitc.ErrOldConfigLayout) {
+		t.Fatalf("want ErrOldConfigLayout, got %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(root, "config", appkitc.GeneratedRemovedFile)); !os.IsNotExist(err) {
-		t.Fatalf("config/removed.go must be deleted after moving")
-	}
-	got, err := os.ReadFile(filepath.Join(root, "config", "services", appkitc.GeneratedRemovedFile))
-	if err != nil {
-		t.Fatalf("config/services/removed.go missing: %v", err)
-	}
-	if !strings.Contains(string(got), "package services") || !strings.Contains(string(got), `Table: "t"`) {
-		t.Fatalf("unexpected config/services/removed.go:\n%s", got)
+	if _, statErr := os.Stat(filepath.Join(root, "web", "browser", "main.go")); !os.IsNotExist(statErr) {
+		t.Fatalf("web/browser/main.go must not be written on error")
 	}
 }
 
-func TestMaingen_DeletesOldMigrationsFile(t *testing.T) {
+func TestMainGen_ScreensInConfigRoot(t *testing.T) {
 	fakeGo(t)
 	root := t.TempDir()
 	writeModule(t, root, "example.com/app")
-	appSrc := "package config\n\nimport \"webtyp.com/appkit\"\n\nvar App = appkit.App{}\n"
-	writeConfigApp(t, root, appSrc)
-	if err := os.WriteFile(filepath.Join(root, "config", "migrations.go"), []byte("package config\n"), 0o644); err != nil {
+	writeConfigApp(t, root, "package config\n\nimport \"webtyp.com/appkit\"\n\nvar App = appkit.App{}\n")
+	screensSrc := `package config
+
+import "webtyp.com/appkit/browser"
+
+var Browser = browser.Browser{
+	Modules: []browser.Module{
+		{Name: "encounter", Offline: buildOffline, LocalScreens: true},
+	},
+}
+`
+	if err := os.WriteFile(filepath.Join(root, "config", "browser.go"), []byte(screensSrc), 0o644); err != nil {
 		t.Fatal(err)
 	}
-
 	if _, err := appkitc.GenerateMain(root, "example.com/app", server.MainConfig{Port: "8080"}); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := os.Stat(filepath.Join(root, "config", "migrations.go")); !os.IsNotExist(err) {
-		t.Fatalf("old config/migrations.go must be deleted")
-	}
-	got, err := os.ReadFile(filepath.Join(root, "config", "services", "migrations.go"))
+	main, err := os.ReadFile(filepath.Join(root, "web", "browser", server.GeneratedMainFilename))
 	if err != nil {
-		t.Fatalf("config/services/migrations.go missing: %v", err)
+		t.Fatal(err)
 	}
-	if !strings.Contains(string(got), "package services") {
-		t.Fatalf("config/services/migrations.go must be package services:\n%s", got)
+	for _, want := range []string{"b := config.Browser", "b.Device = frontend.Device{}"} {
+		if !strings.Contains(string(main), want) {
+			t.Errorf("expected %q in browser main:\n%s", want, main)
+		}
 	}
 }
 
@@ -784,5 +785,23 @@ func TestMaingen_UsesSideSpecificDevtoolsImports(t *testing.T) {
 	}
 	if !strings.Contains(string(brw), `"webtyp.com/devtools/frontend"`) {
 		t.Fatalf("web/browser/main.go must import webtyp.com/devtools/frontend:\n%s", brw)
+	}
+}
+
+func TestGenerateMain_ServerUsesHttpdFromEnv(t *testing.T) {
+	fakeGo(t)
+	root := t.TempDir()
+	writeModule(t, root, "example.com/app")
+	writeConfigApp(t, root, "package config\n\nimport \"webtyp.com/appkit\"\n\nvar App = appkit.App{}\n")
+
+	if _, err := appkitc.GenerateMain(root, "example.com/app", server.MainConfig{Port: "8080"}); err != nil {
+		t.Fatal(err)
+	}
+	srv, err := os.ReadFile(filepath.Join(root, "web", "server", "main.go"))
+	if err != nil {
+		t.Fatalf("reading web/server/main.go: %v", err)
+	}
+	if !strings.Contains(string(srv), "httpd.FromEnv()") {
+		t.Fatalf("web/server/main.go must call httpd.FromEnv():\n%s", srv)
 	}
 }

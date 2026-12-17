@@ -37,7 +37,7 @@ const (
 )
 
 // The app that declares Backend.SignIn also gets the tables of the modes it chose (D82): auth.MigrateModes runs Migrate of
-// each mode that keeps tables (passkey), reading the modes from services.Backend itself.
+// each mode that keeps tables (passkey), reading the modes from appbackend.Backend itself.
 const (
 	signInModesMigrationName = "signin_modes"
 	authImportPath           = "webtyp.com/auth"
@@ -74,6 +74,8 @@ const (
 	deviceSyncMigrationPath  = "webtyp.com/dbsync/migrate"
 	versionsMigrationName    = "versions"
 	versionsMigrationPath    = "webtyp.com/crud/migrate"
+	scheduleMigrationName    = "schedule"
+	scheduleMigrationPath    = "webtyp.com/schedule/migrate"
 )
 
 func generateMigrationsFile(rootDir string) error {
@@ -173,6 +175,7 @@ func generateMigrationsFile(rootDir string) error {
 		{Name: changeLogMigrationName, Alias: "changelogmigrate", ImportPath: changeLogMigrationPath},
 		{Name: deviceSyncMigrationName, Alias: "dbsyncmigrate", ImportPath: deviceSyncMigrationPath},
 		{Name: versionsMigrationName, Alias: "crudmigrate", ImportPath: versionsMigrationPath},
+		{Name: scheduleMigrationName, Alias: "schedulemigrate", ImportPath: scheduleMigrationPath},
 	} {
 		steps = append(steps, st)
 		usedAliases[st.Alias] = true
@@ -217,12 +220,12 @@ func generateMigrationsFile(rootDir string) error {
 		data.Imports = append(data.Imports, importData{Alias: st.Alias, Path: st.ImportPath})
 	}
 	_ = os.Remove(filepath.Join(rootDir, server.GeneratedMigrateDir, "migrations.go"))
-	return writeGenerated(filepath.Join(rootDir, server.ConfigDir, dirServices, "migrations.go"), migrationsTemplateText, data)
+	return writeGenerated(filepath.Join(rootDir, server.ConfigDir, dirBackend, "migrations.go"), migrationsTemplateText, data)
 }
 
-// backendHasSignIn reports whether a backend.Backend literal in config/services sets SignIn.
+// backendHasSignIn reports whether a backend.Backend literal in config/backend sets SignIn.
 func backendHasSignIn(rootDir string) bool {
-	dir := filepath.Join(rootDir, server.ConfigDir, dirServices)
+	dir := filepath.Join(rootDir, server.ConfigDir, dirBackend)
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return false

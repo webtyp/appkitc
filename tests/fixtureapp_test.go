@@ -23,8 +23,8 @@ var generatedFixtureFiles = []string{
 	"web/server/main.go",
 	"web/browser/main.go",
 	"migrate/main.go",
-	"config/services/migrations.go",
-	"config/services/removed.go",
+	"config/backend/migrations.go",
+	"config/backend/removed.go",
 }
 
 func isGeneratedFixtureFile(rel string) bool {

@@ -9,7 +9,7 @@ import (
 
 // App is the smallest app the generated mains compile against.
 //
-// Example: browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu()))
+// Example: browser.Run(config.App, config.Browser, layoutapp.New(devtools.Menu()))
 var App = appkit.App{
 	Name:      "Fixture",
 	TenantID:  "fixture",

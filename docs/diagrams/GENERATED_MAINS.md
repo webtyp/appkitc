@@ -20,7 +20,7 @@ flowchart TD
 flowchart TD
   A["webtyp dev<br/>(program with appkitc inside)"] --> B["server handler<br/>SetMainGenerator"]
   B --> C["appkitc.GenerateMain"]
-  C --> D["writes web/server/main.go<br/>web/browser/main.go, migrate/main.go,<br/>config/services"]
+  C --> D["writes web/server/main.go<br/>web/browser/main.go, migrate/main.go,<br/>config/backend"]
   D --> E{"did any file change?"}
   E -- "yes" --> F["go get the libraries<br/>the templates call"]
   E -- "no" --> G["go build"]

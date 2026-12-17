@@ -3,7 +3,7 @@
 // Architecture: https://github.com/webtyp/appkit/blob/main/docs/ARCHITECTURE.md
 // To change what is generated: https://github.com/webtyp/appkitc/blob/main/templates.go
 
-package services
+package backend
 
 import (
 	"webtyp.com/ddl"
@@ -15,10 +15,11 @@ import (
 	changelogmigrate "webtyp.com/changelog/migrate"
 	dbsyncmigrate "webtyp.com/dbsync/migrate"
 	crudmigrate "webtyp.com/crud/migrate"
+	schedulemigrate "webtyp.com/schedule/migrate"
 )
 
 // Schema is the app's database: every module's migration in App.Modules order, and the columns its models
-// no longer have (Removed, in config/services/removed.go).
+// no longer have (Removed, in config/backend/removed.go).
 var Schema = ddl.Schema{
 	Steps: []ddl.Step{
 		{Name: "access", Run: accessmigrate.Migrate},
@@ -29,6 +30,7 @@ var Schema = ddl.Schema{
 		{Name: "changelog", Run: changelogmigrate.Migrate},
 		{Name: "dbsync", Run: dbsyncmigrate.Migrate},
 		{Name: "versions", Run: crudmigrate.Migrate},
+		{Name: "schedule", Run: schedulemigrate.Migrate},
 	},
 	Removed: Removed,
 }

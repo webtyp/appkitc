@@ -1,4 +1,4 @@
-package services
+package backend
 
 import (
 	"webtyp.com/appkit/backend"
@@ -11,7 +11,7 @@ import (
 
 // Backend is what runs in the backend of the fixture app: no module.
 //
-// Example: built, err := backend.Build(config.App, services.Backend, services.Server, dsn, services.Schema)
+// Example: built, err := backend.Build(config.App, appbackend.Backend, appbackend.Server, dsn, appbackend.Schema)
 var Backend = backend.Backend{
 	Events: &inprocess.Broker{},
 	API:    rpc.JSON{},

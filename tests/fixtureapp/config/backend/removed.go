@@ -3,7 +3,7 @@
 // Architecture: https://github.com/webtyp/appkit/blob/main/docs/ARCHITECTURE.md
 // To change what is generated: https://github.com/webtyp/appkitc/blob/main/templates.go
 
-package services
+package backend
 
 import "webtyp.com/ddl"
 
