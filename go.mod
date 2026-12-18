@@ -3,22 +3,22 @@ module webtyp.com/appkitc
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.110
-	webtyp.com/appkit v0.2.132
-	webtyp.com/auth v0.0.243
+	webtyp.com/access v0.0.111
+	webtyp.com/appkit v0.2.133
+	webtyp.com/auth v0.0.244
 	webtyp.com/changelog v0.2.76
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.6
 	webtyp.com/crud v0.0.55
 	webtyp.com/dbsync v0.3.126
 	webtyp.com/ddl v0.0.68
-	webtyp.com/devtools v0.0.162
+	webtyp.com/devtools v0.0.163
 	webtyp.com/env v0.1.7
 	webtyp.com/events v0.1.23
 	webtyp.com/externalcalls v0.2.52
 	webtyp.com/fmt v1.0.5
 	webtyp.com/idempotency v0.1.41
-	webtyp.com/layout v0.3.197
+	webtyp.com/layout v0.3.198
 	webtyp.com/mcp v0.3.57
 	webtyp.com/migrate v0.1.21
 	webtyp.com/model v0.2.37
@@ -30,7 +30,7 @@ require (
 	webtyp.com/sqlite v0.3.55
 	webtyp.com/unixid v0.3.7
 	webtyp.com/view v0.6.136
-	webtyp.com/webmcp v0.0.71
+	webtyp.com/webmcp v0.0.72
 )
 
 require (
@@ -86,7 +86,7 @@ require (
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/gorun v0.0.29 // indirect
 	webtyp.com/html v0.0.36 // indirect
-	webtyp.com/icons v0.0.61 // indirect
+	webtyp.com/icons v0.0.62 // indirect
 	webtyp.com/image v0.1.30 // indirect
 	webtyp.com/indexdb v0.7.28 // indirect
 	webtyp.com/input v0.2.20 // indirect
@@ -100,7 +100,7 @@ require (
 	webtyp.com/notify v0.2.19 // indirect
 	webtyp.com/orm v0.12.78 // indirect
 	webtyp.com/outbox v0.1.80 // indirect
-	webtyp.com/palette v0.0.51 // indirect
+	webtyp.com/palette v0.0.52 // indirect
 	webtyp.com/print v0.0.6 // indirect
 	webtyp.com/pwa v0.2.66 // indirect
 	webtyp.com/rbac v0.0.91 // indirect
@@ -108,7 +108,7 @@ require (
 	webtyp.com/sqlt v0.0.35 // indirect
 	webtyp.com/sse v0.2.81 // indirect
 	webtyp.com/storage v0.2.16 // indirect
-	webtyp.com/svg v0.3.46 // indirect
+	webtyp.com/svg v0.3.56 // indirect
 	webtyp.com/time v0.6.8 // indirect
 	webtyp.com/user v0.3.36 // indirect
 	webtyp.com/webauthn v0.1.35 // indirect
