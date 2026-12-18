@@ -12,13 +12,13 @@ require (
 	webtyp.com/crud v0.0.55
 	webtyp.com/dbsync v0.3.126
 	webtyp.com/ddl v0.0.68
-	webtyp.com/devtools v0.0.165
+	webtyp.com/devtools v0.0.166
 	webtyp.com/env v0.1.7
 	webtyp.com/events v0.1.23
 	webtyp.com/externalcalls v0.2.52
 	webtyp.com/fmt v1.0.5
 	webtyp.com/idempotency v0.1.41
-	webtyp.com/layout v0.3.200
+	webtyp.com/layout v0.3.201
 	webtyp.com/mcp v0.3.57
 	webtyp.com/migrate v0.1.21
 	webtyp.com/model v0.2.37
@@ -78,13 +78,13 @@ require (
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
-	webtyp.com/form v0.4.99 // indirect
+	webtyp.com/form v0.4.100 // indirect
 	webtyp.com/gamepad v0.0.4 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/gorun v0.0.29 // indirect
 	webtyp.com/html v0.0.42 // indirect
 	webtyp.com/icons v0.0.62 // indirect
-	webtyp.com/image v0.1.30 // indirect
+	webtyp.com/image v0.1.35 // indirect
 	webtyp.com/indexdb v0.7.28 // indirect
 	webtyp.com/input v0.2.20 // indirect
 	webtyp.com/json v0.5.40 // indirect
@@ -92,7 +92,7 @@ require (
 	webtyp.com/keyring v0.2.12 // indirect
 	webtyp.com/lang v0.1.25 // indirect
 	webtyp.com/llm v0.2.7 // indirect
-	webtyp.com/media v0.0.54 // indirect
+	webtyp.com/media v0.0.55 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/notify v0.2.19 // indirect
 	webtyp.com/orm v0.12.78 // indirect
