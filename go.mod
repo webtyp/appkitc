@@ -63,7 +63,7 @@ require (
 	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/color v0.1.20 // indirect
 	webtyp.com/columncipher v0.0.6 // indirect
-	webtyp.com/components v0.8.105 // indirect
+	webtyp.com/components v0.8.106 // indirect
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
