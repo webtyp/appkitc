@@ -99,7 +99,7 @@ require (
 	webtyp.com/orm v0.12.79 // indirect
 	webtyp.com/outbox v0.1.81 // indirect
 	webtyp.com/palette v0.0.53 // indirect
-	webtyp.com/print v0.0.6 // indirect
+	webtyp.com/print v0.0.7 // indirect
 	webtyp.com/pwa v0.2.69 // indirect
 	webtyp.com/rbac v0.0.92 // indirect
 	webtyp.com/securityevent v0.0.13 // indirect
