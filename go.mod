@@ -83,7 +83,7 @@ require (
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/gorun v0.0.29 // indirect
 	webtyp.com/html v0.0.42 // indirect
-	webtyp.com/icons v0.0.65 // indirect
+	webtyp.com/icons v0.0.66 // indirect
 	webtyp.com/image v0.1.38 // indirect
 	webtyp.com/indexdb v0.7.28 // indirect
 	webtyp.com/input v0.2.20 // indirect
