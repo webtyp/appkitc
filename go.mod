@@ -3,7 +3,7 @@ module webtyp.com/appkitc
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.115
+	webtyp.com/access v0.0.116
 	webtyp.com/appkit v0.2.137
 	webtyp.com/auth v0.0.246
 	webtyp.com/changelog v0.2.77
@@ -13,20 +13,20 @@ require (
 	webtyp.com/dbsync v0.3.127
 	webtyp.com/ddl v0.0.68
 	webtyp.com/devtools v0.0.170
-	webtyp.com/env v0.1.8
+	webtyp.com/env v0.1.9
 	webtyp.com/events v0.1.23
 	webtyp.com/externalcalls v0.2.53
 	webtyp.com/fmt v1.0.5
 	webtyp.com/idempotency v0.1.42
 	webtyp.com/layout v0.3.204
 	webtyp.com/mcp v0.3.58
-	webtyp.com/migrate v0.1.22
+	webtyp.com/migrate v0.1.23
 	webtyp.com/model v0.2.37
 	webtyp.com/preferences v0.0.36
 	webtyp.com/router v0.5.29
 	webtyp.com/rpc v0.2.65
 	webtyp.com/schedule v0.0.4
-	webtyp.com/server v0.2.167
+	webtyp.com/server v0.2.168
 	webtyp.com/sqlite v0.3.55
 	webtyp.com/unixid v0.3.8
 	webtyp.com/view v0.6.137
@@ -90,7 +90,7 @@ require (
 	webtyp.com/js v0.1.14 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/jsvalue v0.1.29 // indirect
-	webtyp.com/keyring v0.2.13 // indirect
+	webtyp.com/keyring v0.2.14 // indirect
 	webtyp.com/lang v0.1.25 // indirect
 	webtyp.com/llm v0.2.7 // indirect
 	webtyp.com/media v0.0.59 // indirect
