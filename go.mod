@@ -26,7 +26,7 @@ require (
 	webtyp.com/router v0.5.29
 	webtyp.com/rpc v0.2.65
 	webtyp.com/schedule v0.0.4
-	webtyp.com/server v0.2.166
+	webtyp.com/server v0.2.167
 	webtyp.com/sqlite v0.3.55
 	webtyp.com/unixid v0.3.8
 	webtyp.com/view v0.6.137
@@ -68,7 +68,7 @@ require (
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/definitioncheck v0.0.18 // indirect
-	webtyp.com/device v0.1.5 // indirect
+	webtyp.com/device v0.1.6 // indirect
 	webtyp.com/disk v0.1.3 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/dom v0.13.48 // indirect
