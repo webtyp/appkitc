@@ -10,7 +10,7 @@ require (
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.6
 	webtyp.com/crud v0.0.56
-	webtyp.com/dbsync v0.3.126
+	webtyp.com/dbsync v0.3.127
 	webtyp.com/ddl v0.0.68
 	webtyp.com/devtools v0.0.170
 	webtyp.com/env v0.1.8
