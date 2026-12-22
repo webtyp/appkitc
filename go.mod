@@ -30,7 +30,7 @@ require (
 	webtyp.com/sqlite v0.3.55
 	webtyp.com/unixid v0.3.8
 	webtyp.com/view v0.6.137
-	webtyp.com/webmcp v0.0.77
+	webtyp.com/webmcp v0.0.78
 )
 
 require (
