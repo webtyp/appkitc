@@ -26,7 +26,7 @@ require (
 	webtyp.com/router v0.5.29
 	webtyp.com/rpc v0.2.65
 	webtyp.com/schedule v0.0.4
-	webtyp.com/server v0.2.170
+	webtyp.com/server v0.2.171
 	webtyp.com/sqlite v0.3.55
 	webtyp.com/unixid v0.3.8
 	webtyp.com/view v0.6.137
@@ -63,7 +63,7 @@ require (
 	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/color v0.1.20 // indirect
 	webtyp.com/columncipher v0.0.6 // indirect
-	webtyp.com/components v0.8.106 // indirect
+	webtyp.com/components v0.8.107 // indirect
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
@@ -100,7 +100,7 @@ require (
 	webtyp.com/outbox v0.1.81 // indirect
 	webtyp.com/palette v0.0.53 // indirect
 	webtyp.com/print v0.0.7 // indirect
-	webtyp.com/pwa v0.2.70 // indirect
+	webtyp.com/pwa v0.2.71 // indirect
 	webtyp.com/rbac v0.0.92 // indirect
 	webtyp.com/securityevent v0.0.13 // indirect
 	webtyp.com/sqlt v0.0.35 // indirect
