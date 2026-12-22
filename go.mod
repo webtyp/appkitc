@@ -3,7 +3,7 @@ module webtyp.com/appkitc
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.118
+	webtyp.com/access v0.0.119
 	webtyp.com/appkit v0.2.137
 	webtyp.com/auth v0.0.246
 	webtyp.com/changelog v0.2.78
@@ -72,7 +72,7 @@ require (
 	webtyp.com/disk v0.1.3 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/dom v0.13.48 // indirect
-	webtyp.com/erd v0.0.88 // indirect
+	webtyp.com/erd v0.0.89 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.34 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
