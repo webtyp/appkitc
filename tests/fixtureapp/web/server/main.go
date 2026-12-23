@@ -22,12 +22,16 @@ const (
 	argPort      = "server_port"
 	argPublicDir = "server_public_dir"
 	argNoCache   = "server_no_cache"
+	envPort      = "PORT"
 	envDatabase  = "DATABASE_URL"
 	envFiles     = "FILES_LOCATION"
 )
 
 func main() {
 	port, publicDir := env.Arg(argPort), env.Arg(argPublicDir)
+	if port == "" {
+		port = env.Get(envPort)
+	}
 	if port == "" {
 		port = httpd.DefaultPort
 	}

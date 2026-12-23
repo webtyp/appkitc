@@ -804,4 +804,9 @@ func TestGenerateMain_ServerUsesHttpdFromEnv(t *testing.T) {
 	if !strings.Contains(string(srv), "httpd.FromEnv()") {
 		t.Fatalf("web/server/main.go must call httpd.FromEnv():\n%s", srv)
 	}
+	for _, want := range []string{`envPort      = "PORT"`, "port = env.Get(envPort)", "publicDir = httpd.DefaultPublicDir"} {
+		if !strings.Contains(string(srv), want) {
+			t.Fatalf("web/server/main.go missing %q:\n%s", want, srv)
+		}
+	}
 }
