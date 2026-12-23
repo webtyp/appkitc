@@ -7,6 +7,7 @@
 | [TestFixtureApp_MainsDoNotImportTheGenerator](../tests/fixtureapp_test.go) | FixtureApp_MainsDoNotImportTheGenerator |
 | [TestFixtureApp_ServerAndMigrateMainsCompile](../tests/fixtureapp_test.go) | FixtureApp_ServerAndMigrateMainsCompile |
 | [TestGenerateMain_App](../tests/maingen_test.go) | GenerateMain_App |
+| [TestGenerateMain_MigrateOfARequiredSubpackage](../tests/maingen_test.go) | A required module's subpackage in App.Modules gets its migrate step even when the generator runs from another folder. |
 | [TestGenerateMain_OfflineAppGetsTheDeviceDatabase](../tests/maingen_test.go) | an app whose config sets browser.Module.Offline gets IndexedDB and frontend.Device in its browser main |
 | [TestGenerateMain_HandWrittenNotTouched](../tests/maingen_test.go) | GenerateMain_HandWrittenNotTouched |
 | [TestGenerateMain_Idempotent](../tests/maingen_test.go) | GenerateMain_Idempotent |

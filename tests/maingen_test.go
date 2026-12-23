@@ -810,3 +810,55 @@ func TestGenerateMain_ServerUsesHttpdFromEnv(t *testing.T) {
 		}
 	}
 }
+
+// TestGenerateMain_MigrateOfARequiredSubpackage: a module the app requires (here through a replace of the whole
+// module) whose package in App.Modules is a subpackage, like webtyp.com/selfupdate/updates, gets its migrate step even
+// when the generator runs from another folder. Before, go/build resolved from the working directory and the step
+// was dropped, so production answered `relation "software_update_apply" does not exist`.
+func TestGenerateMain_MigrateOfARequiredSubpackage(t *testing.T) {
+	fakeGo(t)
+	root := t.TempDir()
+	lib := t.TempDir()
+	if err := os.WriteFile(filepath.Join(lib, "go.mod"), []byte("module example.com/lib\n\ngo 1.25\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for dir, src := range map[string]string{
+		"updates":         "package updates\n\nvar Definition = 1\n",
+		"updates/migrate": "package migrate\n\nfunc Migrate() error { return nil }\n",
+	} {
+		if err := os.MkdirAll(filepath.Join(lib, dir), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(lib, dir, "x.go"), []byte(src), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	gomod := "module example.com/app\n\ngo 1.25\n\nrequire example.com/lib v0.0.0\n\nreplace example.com/lib => " + lib + "\n"
+	if err := os.WriteFile(filepath.Join(root, "go.mod"), []byte(gomod), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	writeConfigApp(t, root, `package config
+
+import (
+	"webtyp.com/appkit"
+
+	"example.com/lib/updates"
+)
+
+var App = appkit.App{
+	Modules: []appkit.Module{updates.Definition},
+}
+`)
+	t.Chdir(t.TempDir()) // the generator never runs from the app's folder here
+
+	if _, err := appkitc.GenerateMain(root, "example.com/app", server.MainConfig{Port: "8080"}); err != nil {
+		t.Fatal(err)
+	}
+	migrations, err := os.ReadFile(filepath.Join(root, "config", "backend", "migrations.go"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(migrations), `"example.com/lib/updates/migrate"`) {
+		t.Errorf("the migrate step of a required subpackage is missing:\n%s", migrations)
+	}
+}

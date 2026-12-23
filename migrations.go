@@ -305,7 +305,12 @@ func packageHasMigrate(rootDir, migratePkgPath, repoPath string) bool {
 		}
 	}
 
-	if pkg, err := build.Default.Import(migratePkgPath, rootDir, 0); err == nil && pkg.Dir != "" {
+	// The app's go.mod decides which version of the module holds the package, not the go.mod of whatever folder this
+	// process runs in: without Dir, go/build asks `go list` from the working directory and a module required only by
+	// the app (one in the module cache, never a sibling folder) is skipped without a word.
+	ctx := build.Default
+	ctx.Dir = rootDir
+	if pkg, err := ctx.Import(migratePkgPath, rootDir, 0); err == nil && pkg.Dir != "" {
 		if dirHasMigrateFunc(pkg.Dir) {
 			return true
 		}
