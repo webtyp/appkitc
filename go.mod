@@ -3,8 +3,8 @@ module webtyp.com/appkitc
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.128
-	webtyp.com/appkit v0.2.145
+	webtyp.com/access v0.0.129
+	webtyp.com/appkit v0.2.146
 	webtyp.com/auth v0.0.257
 	webtyp.com/changelog v0.2.85
 	webtyp.com/command v0.0.4
@@ -30,7 +30,7 @@ require (
 	webtyp.com/sqlite v0.3.56
 	webtyp.com/unixid v0.3.9
 	webtyp.com/view v0.6.145
-	webtyp.com/webmcp v0.0.89
+	webtyp.com/webmcp v0.0.90
 )
 
 require (
@@ -72,13 +72,13 @@ require (
 	webtyp.com/disk v0.1.3 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/dom v0.13.48 // indirect
-	webtyp.com/erd v0.0.98 // indirect
+	webtyp.com/erd v0.0.99 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.36 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
-	webtyp.com/form v0.4.106 // indirect
+	webtyp.com/form v0.4.107 // indirect
 	webtyp.com/gamepad v0.0.6 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/gorun v0.0.29 // indirect
