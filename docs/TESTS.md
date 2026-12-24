@@ -24,3 +24,4 @@
 | [TestMaingen_RefusesAppWithoutServicesPackage](../tests/maingen_test.go) | Maingen_RefusesAppWithoutServicesPackage |
 | [TestMaingen_UsesSideSpecificDevtoolsImports](../tests/maingen_test.go) | web/server imports devtools/backend and web/browser imports devtools/frontend |
 | [TestGenerateMain_ServerUsesHttpdFromEnv](../tests/maingen_test.go) | web/server/main.go calls httpd.FromEnv() |
+| [TestGenerateMain_UnresolvedModuleMigrateFailsInsteadOfDropping](../tests/maingen_test.go) | A module whose migrate package cannot be resolved fails generation instead of being dropped from the Schema (D41) |

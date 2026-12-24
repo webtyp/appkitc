@@ -884,3 +884,33 @@ var App = appkit.App{
 		t.Errorf("the migrate step of a required subpackage is missing:\n%s", migrations)
 	}
 }
+
+// D41 run 1: a module of App.Modules that the module cache lacks (a clean CI runner, a version bumped a moment ago)
+// must never be dropped from the Schema without a word: either go list downloads it, or generation fails naming it.
+func TestGenerateMain_UnresolvedModuleMigrateFailsInsteadOfDropping(t *testing.T) {
+	fakeGo(t)
+	root := t.TempDir()
+	gomod := "module example.com/app\n\ngo 1.25\n\nrequire example.com/lib v0.1.0\n"
+	if err := os.WriteFile(filepath.Join(root, "go.mod"), []byte(gomod), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	writeConfigApp(t, root, `package config
+
+import (
+	"webtyp.com/appkit"
+
+	"example.com/lib/updates"
+)
+
+var App = appkit.App{
+	Modules: []appkit.Module{updates.Definition},
+}
+`)
+	t.Setenv("GOMODCACHE", t.TempDir())
+	t.Setenv("GOFLAGS", "-modcacherw")
+	t.Setenv("GOPROXY", "off") // the module cannot be fetched: its migrate package is unknown, not absent
+	_, err := appkitc.GenerateMainForRelease(root, "example.com/app", server.MainConfig{})
+	if !errors.Is(err, appkitc.ErrMigrateUnresolved) {
+		t.Fatalf("got %v, want ErrMigrateUnresolved", err)
+	}
+}

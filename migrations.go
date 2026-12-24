@@ -1,11 +1,14 @@
 package appkitc
 
 import (
+	"bytes"
+	"errors"
+	"fmt"
 	"go/ast"
-	"go/build"
 	"go/parser"
 	"go/token"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 
@@ -193,7 +196,11 @@ func generateMigrationsFile(rootDir string) error {
 		migratePkgPath := repoPath + "/migrate"
 		repoName := filepath.Base(repoPath)
 
-		if !packageHasMigrate(rootDir, migratePkgPath, repoPath) {
+		has, err := packageHasMigrate(rootDir, migratePkgPath, repoPath)
+		if err != nil {
+			return err
+		}
+		if !has {
 			continue
 		}
 
@@ -261,13 +268,13 @@ func backendHasSignIn(rootDir string) bool {
 	return false
 }
 
-func packageHasMigrate(rootDir, migratePkgPath, repoPath string) bool {
+func packageHasMigrate(rootDir, migratePkgPath, repoPath string) (bool, error) {
 	modPath := server.ReadModulePath(rootDir)
 	if modPath != "" && strings.HasPrefix(migratePkgPath, modPath+"/") {
 		rel := strings.TrimPrefix(migratePkgPath, modPath+"/")
 		localDir := filepath.Join(rootDir, rel)
 		if dirHasMigrateFunc(localDir) {
-			return true
+			return true, nil
 		}
 	}
 
@@ -278,7 +285,7 @@ func packageHasMigrate(rootDir, migratePkgPath, repoPath string) bool {
 			targetDir = filepath.Join(rootDir, targetDir)
 		}
 		if dirHasMigrateFunc(filepath.Join(targetDir, "migrate")) {
-			return true
+			return true, nil
 		}
 	}
 	if repTarget, ok := replaces[migratePkgPath]; ok {
@@ -287,7 +294,7 @@ func packageHasMigrate(rootDir, migratePkgPath, repoPath string) bool {
 			targetDir = filepath.Join(rootDir, targetDir)
 		}
 		if dirHasMigrateFunc(targetDir) {
-			return true
+			return true, nil
 		}
 	}
 
@@ -301,22 +308,47 @@ func packageHasMigrate(rootDir, migratePkgPath, repoPath string) bool {
 	}
 	for _, cand := range candidates {
 		if dirHasMigrateFunc(cand) {
-			return true
+			return true, nil
 		}
 	}
 
-	// The app's go.mod decides which version of the module holds the package, not the go.mod of whatever folder this
-	// process runs in: without Dir, go/build asks `go list` from the working directory and a module required only by
-	// the app (one in the module cache, never a sibling folder) is skipped without a word.
-	ctx := build.Default
-	ctx.Dir = rootDir
-	if pkg, err := ctx.Import(migratePkgPath, rootDir, 0); err == nil && pkg.Dir != "" {
-		if dirHasMigrateFunc(pkg.Dir) {
-			return true
+	// The app's go.mod decides which version of the module holds the package. `go list` from the app folder downloads
+	// that module when the cache lacks it (a clean CI runner, a version bumped a moment ago); go/build never downloads
+	// and answered «no package», which silently dropped the module's migration from the Schema (D41 run 1).
+	dir, err := goListDir(rootDir, migratePkgPath)
+	if err != nil {
+		return false, err
+	}
+	return dir != "" && dirHasMigrateFunc(dir), nil
+}
+
+// noPackage are the go list errors that mean the package does not exist in the app's build list: a module without
+// a migrate package. Any other error (network, proxy, checksum) leaves the answer unknown and is returned.
+var noPackage = []string{"no required module provides package", "does not contain package", "cannot find package", "is not in std"}
+
+// ErrMigrateUnresolved: go list could not tell whether a module of App.Modules has a migrate package.
+var ErrMigrateUnresolved = errors.New("appkitc: cannot resolve a module's migrate package")
+
+// goListDir returns the folder of pkg in the app's build list, "" when the package does not exist.
+func goListDir(rootDir, pkg string) (string, error) {
+	cmd := exec.Command(goCommand, "list", "-e", "-f", "{{.Dir}}|{{with .Error}}{{.Err}}{{end}}", pkg)
+	cmd.Dir = rootDir
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	out, err := cmd.Output()
+	if err != nil {
+		return "", fmt.Errorf("%w %s: %v: %s", ErrMigrateUnresolved, pkg, err, strings.TrimSpace(stderr.String()))
+	}
+	dir, listErr, _ := strings.Cut(strings.TrimSpace(string(out)), "|")
+	if dir != "" {
+		return dir, nil
+	}
+	for _, msg := range noPackage {
+		if strings.Contains(listErr, msg) {
+			return "", nil
 		}
 	}
-
-	return false
+	return "", fmt.Errorf("%w %s: %s", ErrMigrateUnresolved, pkg, listErr)
 }
 
 func dirHasMigrateFunc(dir string) bool {
