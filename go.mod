@@ -18,7 +18,7 @@ require (
 	webtyp.com/externalcalls v0.2.59
 	webtyp.com/fmt v1.0.5
 	webtyp.com/idempotency v0.1.48
-	webtyp.com/layout v0.3.208
+	webtyp.com/layout v0.3.209
 	webtyp.com/mcp v0.3.58
 	webtyp.com/migrate v0.1.28
 	webtyp.com/model v0.2.38
