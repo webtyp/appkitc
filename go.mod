@@ -18,7 +18,7 @@ require (
 	webtyp.com/externalcalls v0.2.61
 	webtyp.com/fmt v1.0.6
 	webtyp.com/idempotency v0.1.48
-	webtyp.com/layout v0.3.213
+	webtyp.com/layout v0.3.214
 	webtyp.com/mcp v0.3.58
 	webtyp.com/migrate v0.1.28
 	webtyp.com/model v0.2.39
@@ -26,7 +26,7 @@ require (
 	webtyp.com/router v0.5.31
 	webtyp.com/rpc v0.2.73
 	webtyp.com/schedule v0.0.4
-	webtyp.com/server v0.2.180
+	webtyp.com/server v0.2.181
 	webtyp.com/sqlite v0.3.56
 	webtyp.com/unixid v0.3.9
 	webtyp.com/view v0.6.145
@@ -63,7 +63,7 @@ require (
 	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/color v0.1.26 // indirect
 	webtyp.com/columncipher v0.0.6 // indirect
-	webtyp.com/components v0.8.110 // indirect
+	webtyp.com/components v0.8.111 // indirect
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
@@ -78,7 +78,7 @@ require (
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
-	webtyp.com/form v0.4.105 // indirect
+	webtyp.com/form v0.4.106 // indirect
 	webtyp.com/gamepad v0.0.6 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/gorun v0.0.29 // indirect
@@ -100,7 +100,7 @@ require (
 	webtyp.com/outbox v0.1.87 // indirect
 	webtyp.com/palette v0.0.61 // indirect
 	webtyp.com/print v0.0.7 // indirect
-	webtyp.com/pwa v0.2.76 // indirect
+	webtyp.com/pwa v0.2.77 // indirect
 	webtyp.com/rbac v0.0.100 // indirect
 	webtyp.com/securityevent v0.0.15 // indirect
 	webtyp.com/sqlt v0.0.36 // indirect
