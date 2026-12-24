@@ -16,6 +16,7 @@
 | [TestGenerateMain_PlainHTTPAndNoCARoute](../tests/maingen_test.go) | GenerateMain_PlainHTTPAndNoCARoute |
 | [TestGenerateMain_WritesWebServerMainGo](../tests/maingen_test.go) | GenerateMain_WritesWebServerMainGo |
 | [TestMainGen_UpgradesLibrariesWhenOutputChanges](../tests/maingen_test.go) | MainGen_UpgradesLibrariesWhenOutputChanges |
+| [TestMainGen_ForReleaseNeverUpgrades](../tests/maingen_test.go) | GenerateMainForRelease writes the mains and never runs go get (D41) |
 | [TestMainGen_RemovedWrittenOnce](../tests/maingen_test.go) | MainGen_RemovedWrittenOnce |
 | [TestMainGen_SignInMigratesAccessFirst](../tests/maingen_test.go) | with Backend.SignIn: access first, then the tables of the chosen sign-in modes (`auth.MigrateModes`, D82), and the external calls queue table always migrated |
 | [TestMainGen_OldConfigLayoutRefused](../tests/maingen_test.go) | an app with config/services or config/screens receives ErrOldConfigLayout and no file is written |

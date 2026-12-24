@@ -611,6 +611,28 @@ func TestMainGen_UpgradesLibrariesWhenOutputChanges(t *testing.T) {
 	}
 }
 
+// TestMainGen_ForReleaseNeverUpgrades: a release build (gorelease, D41) generates the same files from a clean checkout
+// but never runs go get: it compiles exactly the libraries its tag pins.
+func TestMainGen_ForReleaseNeverUpgrades(t *testing.T) {
+	calls := fakeGo(t)
+	root := t.TempDir()
+	const modulePath = "example.com/app"
+	writeModule(t, root, modulePath)
+	writeConfigApp(t, root, "package config\n\nimport \"webtyp.com/appkit\"\n\nvar App = appkit.App{}\n")
+	path, err := appkitc.GenerateMainForRelease(root, modulePath, server.MainConfig{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(*calls) != 0 {
+		t.Fatalf("want no go command, got %q", *calls)
+	}
+	for _, f := range []string{path, filepath.Join(root, server.GeneratedMigrateDir, server.GeneratedMainFilename)} {
+		if _, err := os.Stat(f); err != nil {
+			t.Fatalf("generated file missing: %v", err)
+		}
+	}
+}
+
 // An app that declares Backend.SignIn gets the sign-in's tables migrated first: appkit builds the sign-in itself, so the
 // app lists no module for it and nothing else would create its tables.
 func TestMainGen_SignInMigratesAccessFirst(t *testing.T) {

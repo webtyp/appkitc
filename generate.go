@@ -24,6 +24,18 @@ const (
 //
 // modulePath is the project's module path, read from go.mod.
 func GenerateMain(rootDir, modulePath string, cfg server.MainConfig) (string, error) {
+	return generateMain(rootDir, modulePath, cfg, true)
+}
+
+// GenerateMainForRelease writes the same files as GenerateMain but never touches go.mod: a release build compiles
+// exactly the library versions its tag pins (gorelease, D41). A committed generated file (config/backend/migrations.go)
+// that it rewrites leaves the tree dirty, which the release refuses.
+// Example: path, err := appkitc.GenerateMainForRelease(".", server.ReadModulePath("."), server.MainConfig{})
+func GenerateMainForRelease(rootDir, modulePath string, cfg server.MainConfig) (string, error) {
+	return generateMain(rootDir, modulePath, cfg, false)
+}
+
+func generateMain(rootDir, modulePath string, cfg server.MainConfig, upgrade bool) (string, error) {
 	outDir := filepath.Join(rootDir, filepath.FromSlash(server.GeneratedMainDir))
 	if err := os.MkdirAll(outDir, dirPerm); err != nil {
 		return "", fmt.Errorf("creating build directory: %w", err)
@@ -102,7 +114,7 @@ func GenerateMain(rootDir, modulePath string, cfg server.MainConfig) (string, er
 		return "", fmt.Errorf("writing generated main file: %w", err)
 	}
 
-	if isApp && !sameFiles(before, readFiles(appFiles)) {
+	if upgrade && isApp && !sameFiles(before, readFiles(appFiles)) {
 		if err := UpgradeGeneratedLibraries(rootDir); err != nil {
 			return "", err
 		}
