@@ -12,7 +12,7 @@ require (
 	webtyp.com/crud v0.1.5
 	webtyp.com/dbsync v0.3.140
 	webtyp.com/ddl v0.0.71
-	webtyp.com/devtools v0.0.179
+	webtyp.com/devtools v0.0.180
 	webtyp.com/env v0.1.16
 	webtyp.com/events v0.1.25
 	webtyp.com/externalcalls v0.2.64
@@ -72,7 +72,7 @@ require (
 	webtyp.com/disk v0.1.3 // indirect
 	webtyp.com/document v0.1.0 // indirect
 	webtyp.com/dom v0.13.50 // indirect
-	webtyp.com/erd v0.0.103 // indirect
+	webtyp.com/erd v0.0.104 // indirect
 	webtyp.com/escape v0.1.2 // indirect
 	webtyp.com/fetch v0.1.36 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
