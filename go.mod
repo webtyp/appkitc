@@ -4,20 +4,20 @@ go 1.27.4
 
 require (
 	webtyp.com/access v0.0.132
-	webtyp.com/appkit v0.3.17
+	webtyp.com/appkit v0.3.18
 	webtyp.com/auth v0.0.267
 	webtyp.com/changelog v0.2.89
 	webtyp.com/command v0.0.4
 	webtyp.com/country v0.0.11
 	webtyp.com/crud v0.1.5
-	webtyp.com/dbsync v0.3.140
+	webtyp.com/dbsync v0.3.141
 	webtyp.com/ddl v0.0.71
 	webtyp.com/devtools v0.0.180
 	webtyp.com/env v0.1.16
 	webtyp.com/events v0.1.25
 	webtyp.com/externalcalls v0.2.64
 	webtyp.com/fmt v1.0.6
-	webtyp.com/idempotency v0.1.49
+	webtyp.com/idempotency v0.1.50
 	webtyp.com/layout v0.4.10
 	webtyp.com/mcp v0.3.64
 	webtyp.com/migrate v0.1.33
@@ -30,7 +30,7 @@ require (
 	webtyp.com/sqlite v0.3.58
 	webtyp.com/unixid v0.3.11
 	webtyp.com/view v0.7.7
-	webtyp.com/webmcp v0.0.105
+	webtyp.com/webmcp v0.0.106
 )
 
 require (
