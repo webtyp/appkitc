@@ -12,13 +12,13 @@ require (
 	webtyp.com/crud v0.1.5
 	webtyp.com/dbsync v0.3.142
 	webtyp.com/ddl v0.0.71
-	webtyp.com/devtools v0.0.180
+	webtyp.com/devtools v0.0.181
 	webtyp.com/env v0.1.16
 	webtyp.com/events v0.1.25
 	webtyp.com/externalcalls v0.2.64
 	webtyp.com/fmt v1.0.6
 	webtyp.com/idempotency v0.1.50
-	webtyp.com/layout v0.4.10
+	webtyp.com/layout v0.4.11
 	webtyp.com/mcp v0.3.64
 	webtyp.com/migrate v0.1.33
 	webtyp.com/model v0.3.2
