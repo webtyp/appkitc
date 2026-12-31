@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/access v0.0.132
-	webtyp.com/appkit v0.3.8
+	webtyp.com/appkit v0.3.9
 	webtyp.com/auth v0.0.261
 	webtyp.com/changelog v0.2.86
 	webtyp.com/command v0.0.4
@@ -12,13 +12,13 @@ require (
 	webtyp.com/crud v0.1.2
 	webtyp.com/dbsync v0.3.136
 	webtyp.com/ddl v0.0.70
-	webtyp.com/devtools v0.0.172
+	webtyp.com/devtools v0.0.173
 	webtyp.com/env v0.1.15
 	webtyp.com/events v0.1.25
 	webtyp.com/externalcalls v0.2.62
 	webtyp.com/fmt v1.0.6
 	webtyp.com/idempotency v0.1.48
-	webtyp.com/layout v0.4.7
+	webtyp.com/layout v0.4.8
 	webtyp.com/mcp v0.3.62
 	webtyp.com/migrate v0.1.31
 	webtyp.com/model v0.3.2
@@ -30,7 +30,7 @@ require (
 	webtyp.com/sqlite v0.3.57
 	webtyp.com/unixid v0.3.9
 	webtyp.com/view v0.7.3
-	webtyp.com/webmcp v0.0.96
+	webtyp.com/webmcp v0.0.97
 )
 
 require (
@@ -85,15 +85,15 @@ require (
 	webtyp.com/html v0.0.44 // indirect
 	webtyp.com/icons v0.0.69 // indirect
 	webtyp.com/image v0.1.42 // indirect
-	webtyp.com/indexdb v0.7.35 // indirect
+	webtyp.com/indexdb v0.7.36 // indirect
 	webtyp.com/input v0.2.26 // indirect
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/json v0.5.40 // indirect
-	webtyp.com/jsvalue v0.1.29 // indirect
+	webtyp.com/jsvalue v0.1.30 // indirect
 	webtyp.com/keyring v0.2.20 // indirect
 	webtyp.com/lang v0.1.30 // indirect
 	webtyp.com/llm v0.2.7 // indirect
-	webtyp.com/media v0.0.66 // indirect
+	webtyp.com/media v0.0.67 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/notify v0.2.29 // indirect
 	webtyp.com/orm v0.13.0 // indirect
