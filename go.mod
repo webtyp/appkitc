@@ -26,7 +26,7 @@ require (
 	webtyp.com/router v0.5.34
 	webtyp.com/rpc v0.2.77
 	webtyp.com/schedule v0.0.4
-	webtyp.com/server v0.2.189
+	webtyp.com/server v0.2.190
 	webtyp.com/sqlite v0.3.58
 	webtyp.com/unixid v0.3.11
 	webtyp.com/view v0.7.7
