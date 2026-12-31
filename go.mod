@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/access v0.0.132
-	webtyp.com/appkit v0.3.16
+	webtyp.com/appkit v0.3.17
 	webtyp.com/auth v0.0.267
 	webtyp.com/changelog v0.2.89
 	webtyp.com/command v0.0.4
@@ -30,7 +30,7 @@ require (
 	webtyp.com/sqlite v0.3.58
 	webtyp.com/unixid v0.3.11
 	webtyp.com/view v0.7.7
-	webtyp.com/webmcp v0.0.104
+	webtyp.com/webmcp v0.0.105
 )
 
 require (
@@ -104,7 +104,7 @@ require (
 	webtyp.com/rbac v0.0.103 // indirect
 	webtyp.com/securityevent v0.0.18 // indirect
 	webtyp.com/sqlt v0.1.1 // indirect
-	webtyp.com/sse v0.2.85 // indirect
+	webtyp.com/sse v0.2.86 // indirect
 	webtyp.com/storage v0.3.1 // indirect
 	webtyp.com/svg v0.3.59 // indirect
 	webtyp.com/time v0.7.2 // indirect
